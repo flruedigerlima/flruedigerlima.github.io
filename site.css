@@ -419,27 +419,41 @@ code {
     margin-top: 34px
 }
 
+/* selo giratório "Código com contexto" (texto em SVG que gira em volta do ícone) */
 .hero-stamp {
     position: absolute;
-    right: 7%;
-    bottom: 15%;
-    width: 126px;
-    height: 126px;
+    z-index: 2;
+    left: -52px;
+    bottom: 72px;
+    width: 120px;
+    height: 120px;
     border: 1px solid rgba(217, 255, 82, .4);
     border-radius: 50%;
     display: grid;
     place-items: center;
     color: var(--accent);
-    font: .7rem var(--mono);
-    text-align: center;
-    transform: rotate(-13deg);
-    animation: slowSpin 24s linear infinite
+    background: var(--bg);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, .35);
+    animation: popIn .7s cubic-bezier(.2, .8, .2, 1) 1.15s both
+}
+
+.hero-stamp svg {
+    position: absolute;
+    inset: 5px;
+    width: calc(100% - 10px);
+    height: calc(100% - 10px);
+    overflow: visible;
+    animation: spin 22s linear infinite
+}
+
+.hero-stamp text {
+    font: 500 9.4px var(--mono);
+    letter-spacing: .1em;
+    fill: currentColor
 }
 
 .hero-stamp i {
-    font-size: 1.6rem;
-    display: block;
-    margin-bottom: 5px
+    font-size: 1.45rem
 }
 
 /* ----- Faixa infinita ----- */
@@ -608,7 +622,38 @@ code {
     border-radius: 50%;
     background: var(--accent);
     border: 3px solid var(--bg);
-    box-shadow: 0 0 0 1px var(--accent)
+    box-shadow: 0 0 0 1px var(--accent);
+    transition: background .4s ease, box-shadow .4s ease
+}
+
+/* linha que se preenche com a rolagem (ativada pelo site.js) */
+.timeline::after {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 8px;
+    width: 1px;
+    height: calc((100% - 16px) * var(--tl, 0));
+    background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 35%, transparent));
+    box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent)
+}
+
+.timeline.tl-on .timeline-item::before {
+    background: var(--bg);
+    box-shadow: 0 0 0 1px var(--line)
+}
+
+.timeline.tl-on .timeline-item.lit::before {
+    background: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 0 0 6px color-mix(in srgb, var(--accent) 16%, transparent)
+}
+
+.timeline.tl-on .timeline-item>* {
+    transition: opacity .5s ease
+}
+
+.timeline.tl-on .timeline-item:not(.lit)>* {
+    opacity: .55
 }
 
 /* ----- Projetos (agora em cases.html) ----- */
@@ -691,7 +736,8 @@ code {
 }
 
 .project-link {
-    display: inline-flex;
+    display: flex;
+    width: max-content;
     gap: 8px;
     align-items: center;
     color: var(--accent);
@@ -997,14 +1043,6 @@ footer {
         padding: 150px 0 100px
     }
 
-    .hero-stamp {
-        right: 5%;
-        bottom: 6%;
-        width: 96px;
-        height: 96px;
-        font-size: .58rem
-    }
-
     .section-space {
         padding: 84px 0
     }
@@ -1017,10 +1055,6 @@ footer {
 
     .hero h1 {
         font-size: clamp(3.25rem, 17vw, 5.3rem)
-    }
-
-    .hero-stamp {
-        display: none
     }
 
     .stack-grid {
@@ -1063,5 +1097,617 @@ footer {
     .reveal {
         opacity: 1;
         transform: none
+    }
+}
+/* =====================================================================
+   Melhorias: hero com foto, avatar, código digitado e microinterações
+   ===================================================================== */
+
+/* ----- Hero: nome entra linha a linha ----- */
+.hero-title .ln {
+    display: block;
+    overflow: hidden;
+    padding: .02em .08em .14em 0;
+    margin-bottom: -.12em
+}
+
+.hero-title .ln>span {
+    display: inline-block;
+    transform: translateY(112%);
+    animation: lineUp 1s cubic-bezier(.2, .8, .2, 1) forwards;
+    animation-delay: calc(.12s + var(--i, 0) * .14s)
+}
+
+@media(min-width:992px) {
+    .hero h1 {
+        font-size: clamp(3.6rem, 6.4vw, 6.1rem)
+    }
+}
+
+.hero-kicker {
+    letter-spacing: .04em;
+    line-height: 1.7
+}
+
+/* no celular, o espaçamento g-5 do Bootstrap empurrava a página 12px para o lado */
+@media(max-width:991.98px) {
+    .row.g-5 {
+        --bs-gutter-x: 1.5rem
+    }
+}
+
+.hero-social {
+    display: flex;
+    gap: 10px
+}
+
+.icon-btn {
+    width: 52px;
+    height: 52px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--ink);
+    font-size: 1.15rem;
+    transition: .25s ease
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-3px)
+}
+
+/* ----- Hero: cartão da foto (inclina com o cursor) ----- */
+.hero-photo {
+    position: relative;
+    max-width: 400px;
+    margin: 0 0 0 auto;
+    perspective: 1100px
+}
+
+.hero-photo::before {
+    content: "";
+    position: absolute;
+    inset: 18px -16px -16px 18px;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 30px;
+    pointer-events: none;
+    animation: fadeOnly 1s ease .9s both
+}
+
+.hero-photo-frame {
+    position: relative;
+    border-radius: 30px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+    background: var(--surface-2);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .42);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+    animation: fadeOnly .8s ease .1s both
+}
+
+.hero-photo.tilting .hero-photo-frame {
+    transition: transform .12s linear
+}
+
+.hero-photo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    animation: photoIn 1.3s cubic-bezier(.2, .8, .2, 1) .3s both
+}
+
+.hero-glare {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .4s ease;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .22), transparent 50%)
+}
+
+.hero-photo.tilting .hero-glare {
+    opacity: 1
+}
+
+.hero-badge {
+    position: absolute;
+    z-index: 2;
+    right: 18px;
+    bottom: 18px;
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 14px;
+    border-radius: 99px;
+    background: rgba(16, 17, 14, .74);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(244, 242, 233, .16);
+    color: #f4f2e9;
+    font: .7rem var(--mono);
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    animation: popIn .6s cubic-bezier(.2, .8, .2, 1) 1.3s both
+}
+
+@media(max-width:991.98px) {
+    .hero-photo {
+        max-width: 340px;
+        margin: 10px auto 0
+    }
+
+    .hero-photo .hero-stamp {
+        left: -26px;
+        bottom: 56px;
+        width: 104px;
+        height: 104px
+    }
+
+    .hero-stamp text {
+        font-size: 9.8px
+    }
+}
+
+@media(max-width:575.98px) {
+    .hero-photo {
+        max-width: 300px
+    }
+
+    .hero-photo::before {
+        inset: 12px -10px -12px 12px
+    }
+
+    .hero-photo .hero-stamp {
+        left: -12px;
+        bottom: auto;
+        top: -26px;
+        width: 92px;
+        height: 92px
+    }
+
+    .hero-stamp i {
+        font-size: 1.2rem
+    }
+}
+
+/* ----- Sobre: avatar que vira (Notion Faces ↔ foto) ----- */
+.avatar-card {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    margin-top: 40px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(145deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012))
+}
+
+[data-theme="light"] .avatar-card {
+    background-color: rgba(23, 25, 20, .025)
+}
+
+.flip {
+    flex: none;
+    width: 128px;
+    height: 128px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    perspective: 700px;
+    cursor: pointer;
+    border-radius: 22px
+}
+
+.flip:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px
+}
+
+.flip-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform .8s cubic-bezier(.2, .8, .2, 1)
+}
+
+.flip:not([aria-pressed="true"]):hover .flip-inner {
+    transform: rotateY(18deg)
+}
+
+.flip[aria-pressed="true"] .flip-inner {
+    transform: rotateY(180deg)
+}
+
+.flip[aria-pressed="true"]:hover .flip-inner {
+    transform: rotateY(162deg)
+}
+
+.avatar-card.peek .flip-inner {
+    animation: peek 1.5s cubic-bezier(.2, .8, .2, 1) .5s 1
+}
+
+.flip-face {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border-radius: 22px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 1px solid var(--line);
+    background: #000
+}
+
+.flip-face picture,
+.flip-face img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+.flip-back {
+    transform: rotateY(180deg)
+}
+
+.flip-back img {
+    object-position: 50% 10%
+}
+
+.avatar-tag {
+    font: .7rem var(--mono);
+    color: var(--accent);
+    letter-spacing: .08em;
+    text-transform: uppercase
+}
+
+.avatar-text p {
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.7;
+    margin: 6px 0 8px
+}
+
+.avatar-text b {
+    color: var(--ink)
+}
+
+.avatar-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font: .68rem var(--mono)
+}
+
+@media(max-width:575.98px) {
+    .avatar-card {
+        flex-direction: column;
+        align-items: flex-start
+    }
+}
+
+/* ----- Sobre: cartão de código digitado ----- */
+.code-card {
+    margin-top: 30px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #0b0c09;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, .25)
+}
+
+[data-theme="light"] .code-card {
+    background: #1b1d17;
+    border-color: transparent
+}
+
+.code-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 10px 9px 14px;
+    border-bottom: 1px solid rgba(244, 242, 233, .1);
+    color: #a5a89a;
+    font: .72rem var(--mono)
+}
+
+.code-dots {
+    display: inline-flex;
+    gap: 6px
+}
+
+.code-dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(244, 242, 233, .16)
+}
+
+.code-dots i:first-child {
+    background: #d9ff52
+}
+
+.code-file {
+    flex: 1
+}
+
+.code-replay {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #a5a89a;
+    transition: .2s
+}
+
+.code-replay:hover,
+.code-replay:focus-visible {
+    color: #d9ff52;
+    background: rgba(244, 242, 233, .06)
+}
+
+.code-body {
+    margin: 0;
+    padding: 18px 20px;
+    min-height: calc(8 * 1.75em + 36px);
+    overflow-x: auto;
+    color: #e9e7dc;
+    font: .84rem/1.75 var(--mono);
+    white-space: pre
+}
+
+.code-body code {
+    font: inherit;
+    color: inherit
+}
+
+.code-body .t-kw {
+    color: #d9ff52
+}
+
+.code-body .t-ty {
+    color: #8fd8ff
+}
+
+.code-body .t-pr {
+    color: #f4f2e9
+}
+
+.code-body .t-st {
+    color: #f6c177
+}
+
+.code-body .t-pu {
+    color: #8b8f80
+}
+
+.code-body .t-id {
+    color: #c7b8ff
+}
+
+.code-caret {
+    display: inline-block;
+    width: 8px;
+    height: 1.15em;
+    margin-left: 1px;
+    vertical-align: -.22em;
+    background: #d9ff52;
+    animation: blink 1s steps(1) infinite
+}
+
+@media(max-width:575.98px) {
+    .code-body {
+        padding: 14px;
+        font-size: .72rem
+    }
+}
+
+/* ----- Stack: painel de IA e entrada em cascata dos ícones ----- */
+.ai-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px 28px;
+    margin-bottom: 22px
+}
+
+.ai-head h3 {
+    margin: 0
+}
+
+.ai-head .stack-note {
+    margin: 0;
+    max-width: 520px
+}
+
+.stack-grid-ai {
+    grid-template-columns: repeat(5, minmax(0, 1fr))
+}
+
+@media(max-width:991.98px) {
+    .stack-grid-ai {
+        grid-template-columns: repeat(3, minmax(0, 1fr))
+    }
+}
+
+.reveal:not(.visible) .stack-tile {
+    opacity: 0;
+    translate: 0 16px
+}
+
+.reveal.visible .stack-tile {
+    transition: opacity .5s ease calc(.12s + var(--i, 0) * 45ms), translate .6s cubic-bezier(.2, .8, .2, 1) calc(.12s + var(--i, 0) * 45ms), transform .3s cubic-bezier(.2, .8, .2, 1), border-color .3s, background .3s
+}
+
+/* ----- Estante: capa reage ao hover ----- */
+.book-cover-wrap {
+    overflow: hidden;
+    background: var(--surface-2)
+}
+
+.book-cover-wrap .book-cover {
+    background: transparent;
+    transition: transform .6s cubic-bezier(.2, .8, .2, 1)
+}
+
+.book-card:hover .book-cover,
+.book-card:focus-visible .book-cover {
+    transform: scale(1.06) rotate(-2.5deg)
+}
+
+.book-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px
+}
+
+[data-theme="light"] .book-cover,
+[data-theme="light"] .modal-cover {
+    filter: invert(1)
+}
+
+/* ----- Contato ----- */
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px
+}
+
+.copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 22px 0 0;
+    padding: 6px 12px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: transparent;
+    color: var(--muted);
+    font: .72rem var(--mono);
+    transition: .25s ease
+}
+
+.copy-btn:hover,
+.copy-btn:focus-visible {
+    color: var(--accent);
+    border-color: var(--accent)
+}
+
+.copy-btn.done {
+    color: var(--accent);
+    border-color: var(--accent);
+    animation: popIn .4s cubic-bezier(.2, .8, .2, 1)
+}
+
+.footer-links {
+    display: inline-flex;
+    gap: 18px
+}
+
+.footer-links a:hover {
+    color: var(--accent)
+}
+
+.spin-star {
+    display: inline-block;
+    animation: spin 9s linear infinite
+}
+
+/* ----- Botões "magnéticos" (seguem levemente o cursor) ----- */
+.magnetic {
+    will-change: transform
+}
+
+/* ----- Keyframes novos ----- */
+@keyframes lineUp {
+    to {
+        transform: none
+    }
+}
+
+@keyframes photoIn {
+    from {
+        clip-path: inset(100% 0 0 0);
+        transform: scale(1.14)
+    }
+
+    to {
+        clip-path: inset(0 0 0 0);
+        transform: scale(1)
+    }
+}
+
+@keyframes fadeOnly {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.92)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0
+    }
+}
+
+@keyframes peek {
+
+    0%,
+    100% {
+        transform: rotateY(0)
+    }
+
+    40% {
+        transform: rotateY(42deg)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .hero-title .ln>span {
+        transform: none
+    }
+
+    .reveal:not(.visible) .stack-tile {
+        opacity: 1;
+        translate: none
+    }
+
+    .hero-stamp svg,
+    .spin-star,
+    .code-caret {
+        animation: none !important
     }
 }

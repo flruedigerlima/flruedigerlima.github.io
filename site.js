@@ -63,4 +63,133 @@
 
   /* Ano no rodapé */
   const y = $('#year'); if (y) y.textContent = new Date().getFullYear();
+
+  /* ================= Animações nativas extras ================= */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const isEn = () => !!(window.i18n && window.i18n.lang === 'en');
+
+  /* Ícones da stack entram em cascata (o atraso vem de --i) */
+  $$('.stack-grid').forEach(g => [...g.children].forEach((t, i) => t.style.setProperty('--i', i)));
+
+  /* Foto do hero inclina e ganha brilho seguindo o cursor */
+  const hp = $('#heroPhoto');
+  if (hp && fine && !reduce) {
+    const fr = $('.hero-photo-frame', hp);
+    hp.addEventListener('pointermove', e => {
+      const r = fr.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, yy = (e.clientY - r.top) / r.height;
+      hp.classList.add('tilting');
+      fr.style.setProperty('--ry', ((x - .5) * 12).toFixed(2) + 'deg');
+      fr.style.setProperty('--rx', ((.5 - yy) * 10).toFixed(2) + 'deg');
+      fr.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+      fr.style.setProperty('--gy', (yy * 100).toFixed(1) + '%');
+    });
+    hp.addEventListener('pointerleave', () => {
+      hp.classList.remove('tilting');
+      fr.style.setProperty('--rx', '0deg'); fr.style.setProperty('--ry', '0deg');
+    });
+  }
+
+  /* Card do avatar: vira entre o avatar Notion Faces e a foto */
+  const af = $('#avatarFlip'), ac = $('#avatarCard');
+  if (af && ac) {
+    af.addEventListener('click', () => {
+      af.setAttribute('aria-pressed', af.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      ac.classList.remove('peek');
+    });
+    // uma "espiadinha" quando o card aparece, para mostrar que ele vira
+    if (!reduce) new IntersectionObserver(([e], o) => {
+      if (!e.isIntersecting) return;
+      o.disconnect(); ac.classList.add('peek');
+      setTimeout(() => ac.classList.remove('peek'), 2300);
+    }, { threshold: .7 }).observe(ac);
+  }
+
+  /* Cartão de código: digita um resumo em C# quando aparece na tela */
+  const codeOut = $('#codeOut');
+  if (codeOut) {
+    const SNIP = {
+      pt: 'var felipe = new Desenvolvedor\n{\n    Cargo   = "Estagiário de desenvolvimento",\n    Empresa = "Concilig",\n    Estudo  = "Técnico em Informática · IFSP",\n    Stack   = ["C#", ".NET", "SQL", "Fluig"],\n    Foco    = "rotinas manuais → ferramentas"\n};',
+      en: 'var felipe = new Developer\n{\n    Role    = "Software development intern",\n    Company = "Concilig",\n    Study   = "Computer Technician · IFSP",\n    Stack   = ["C#", ".NET", "SQL", "Fluig"],\n    Focus   = "manual routines → tools"\n};'
+    };
+    const tokens = src => {
+      const out = []; let prev = '';
+      src.split(/("[^"]*"|[A-Za-z_]\w*|[{}\[\]=,;])/).forEach(t => {
+        if (!t) return;
+        let c = '';
+        if (t[0] === '"') c = 't-st';
+        else if (t === 'var' || t === 'new') c = 't-kw';
+        else if (/^[{}\[\]=,;]$/.test(t)) c = 't-pu';
+        else if (/^[A-Za-z_]/.test(t)) c = prev === 'new' ? 't-ty' : (/^[A-Z]/.test(t) ? 't-pr' : 't-id');
+        out.push([c, t]);
+        if (t.trim()) prev = t;
+      });
+      return out;
+    };
+    const paint = toks => {
+      codeOut.textContent = '';
+      toks.forEach(([c, t]) => {
+        if (!c) { codeOut.append(t); return; }
+        const s = document.createElement('span'); s.className = c; s.textContent = t; codeOut.append(s);
+      });
+    };
+    let run = 0, started = false;
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    async function type(instant) {
+      const k = ++run, toks = tokens(SNIP[isEn() ? 'en' : 'pt']);
+      started = true;
+      if (instant || reduce) { paint(toks); return; }
+      codeOut.textContent = '';
+      for (const [c, t] of toks) {
+        let node = document.createTextNode('');
+        if (c) { const s = document.createElement('span'); s.className = c; s.append(node); codeOut.append(s); }
+        else codeOut.append(node);
+        for (const ch of t) {
+          if (k !== run) return;
+          node.data += ch;
+          await sleep(ch === '\n' ? 110 : 14 + Math.random() * 30);
+        }
+      }
+    }
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); type(); } }, { threshold: .45 }).observe($('#codeCard'));
+    const rp = $('#codeReplay'); if (rp) rp.addEventListener('click', () => type());
+    addEventListener('langchange', () => { if (started) type(true); });
+  }
+
+  /* Trajetória: a linha se preenche e as bolinhas acendem conforme a rolagem */
+  const tl = $('#timeline');
+  if (tl) {
+    const items = $$('.timeline-item', tl);
+    tl.classList.add('tl-on');
+    const upd = () => {
+      const r = tl.getBoundingClientRect();
+      const p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .62 - r.top) / r.height));
+      tl.style.setProperty('--tl', p.toFixed(4));
+      const at = p * r.height;
+      items.forEach(it => it.classList.toggle('lit', it.offsetTop + 12 <= at + 1));
+    };
+    let q = false;
+    addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; upd(); }); } }, { passive: true });
+    addEventListener('resize', upd); upd();
+  }
+
+  /* Botões "magnéticos": seguem levemente o cursor */
+  if (fine && !reduce) $$('.magnetic').forEach(b => {
+    b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2;
+      b.style.transform = `translate(${(dx * .18).toFixed(1)}px, ${(dy * .3 - 3).toFixed(1)}px)`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+
+  /* Copiar e-mail com confirmação */
+  const cp = $('#copyEmail');
+  if (cp) cp.addEventListener('click', async () => {
+    const lab = $('span', cp), ic = $('i', cp);
+    try { await navigator.clipboard.writeText(cp.dataset.copy); }
+    catch (e) { location.href = 'mailto:' + cp.dataset.copy; return; }
+    cp.classList.add('done'); ic.className = 'bi bi-check2'; lab.textContent = 'E-mail copiado';
+    clearTimeout(cp._t);
+    cp._t = setTimeout(() => { cp.classList.remove('done'); ic.className = 'bi bi-copy'; lab.textContent = 'Copiar e-mail'; }, 2200);
+  });
 })();

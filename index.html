@@ -6,12 +6,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10110e">
   <meta name="description"
-    content="Portfólio de Felipe Lucas Ruediger Lima — desenvolvimento de software, produto digital e interfaces.">
-  <title>Felipe Lucas Ruediger Lima — Portfólio</title>
+    content="Felipe Lucas Ruediger Lima, desenvolvedor de software: estagiário na Concilig e estudante de Informática no IFSP. C#/.NET, SQL Server, TOTVS Fluig e a extensão Fluig Tracker.">
+  <title>Felipe Lucas Ruediger Lima — Desenvolvedor de Software</title>
+  <link rel="canonical" href="https://flruedigerlima.github.io/">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Felipe Lucas Ruediger Lima">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://flruedigerlima.github.io/">
+  <meta property="og:title" content="Felipe Lucas Ruediger Lima — Desenvolvedor de Software">
+  <meta property="og:description"
+    content="Estagiário de desenvolvimento na Concilig. C#/.NET, SQL Server, TOTVS Fluig e a extensão Fluig Tracker.">
+  <meta property="og:image" content="https://flruedigerlima.github.io/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Felipe Lucas Ruediger Lima, desenvolvedor de software">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Felipe Lucas Ruediger Lima",
+      "url": "https://flruedigerlima.github.io/",
+      "image": "https://flruedigerlima.github.io/assets/felipe-lucas.jpg",
+      "jobTitle": "Estagiário de Desenvolvimento",
+      "worksFor": { "@type": "Organization", "name": "Concilig" },
+      "knowsAbout": ["C#", ".NET", "SQL Server", "TOTVS Fluig", "JavaScript", "UX/UI"],
+      "sameAs": ["https://github.com/flruedigerlima", "https://www.linkedin.com/in/felipe-lucas-ruediger-lima/"]
+    }
+  </script>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark' } catch (e) { }</script>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.18.0/devicon.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -656,7 +685,6 @@
         <div class="navbar-nav align-items-lg-center">
           <a class="nav-link" href="#sobre">SOBRE</a>
           <a class="nav-link" href="#stack">STACK</a>
-          <a class="nav-link" href="#ai">IAs</a>
           <a class="nav-link" href="#experiencia">EXPERIÊNCIA</a>
           <a class="nav-link" href="cases.html">CASES</a>
           <a class="nav-link" href="cases.html#projetos">PROJETOS</a>
@@ -680,18 +708,55 @@
     <section class="hero" id="inicio">
       <div class="hero-grid"></div>
       <div class="container position-relative">
-        <div class="hero-kicker reveal"><span class="status-dot"></span> DESENVOLVIMENTO • PRODUTO • EXPERIÊNCIA DIGITAL
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-7 hero-main">
+            <div class="hero-kicker reveal"><span class="status-dot"></span>DESENVOLVEDOR DE SOFTWARE • C# / .NET • TOTVS
+              FLUIG</div>
+            <h1 class="hero-title" aria-label="Felipe Lucas Ruediger Lima."><span class="ln" aria-hidden="true"><span
+                  style="--i:0">Felipe Lucas</span></span><span class="ln" aria-hidden="true"><span class="outline"
+                  style="--i:1">Ruediger Lima.</span></span></h1>
+            <p class="hero-copy reveal delay-2">Estagiário de desenvolvimento na Concilig e estudante do Técnico em
+              Informática no IFSP. Trabalho com C#/.NET, SQL Server e TOTVS Fluig, e gosto de transformar rotinas
+              manuais em ferramentas, como a extensão Fluig Tracker.</p>
+            <div class="hero-actions reveal delay-3">
+              <a class="btn-accent magnetic" href="cases.html">Conheça meus projetos <i
+                  class="bi bi-arrow-up-right"></i></a>
+              <a class="btn-ghost" href="mailto:flruedigerlima@gmail.com"><i class="bi bi-envelope"></i> Vamos
+                conversar</a>
+              <div class="hero-social">
+                <a class="icon-btn" href="https://github.com/flruedigerlima" target="_blank" rel="noopener"
+                  aria-label="GitHub de Felipe (abre em nova aba)" title="GitHub"><i class="bi bi-github"></i></a>
+                <a class="icon-btn" href="https://www.linkedin.com/in/felipe-lucas-ruediger-lima/" target="_blank"
+                  rel="noopener" aria-label="LinkedIn de Felipe (abre em nova aba)" title="LinkedIn"><i
+                    class="bi bi-linkedin"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <figure class="hero-photo" id="heroPhoto">
+              <div class="hero-photo-frame">
+                <picture>
+                  <source srcset="assets/felipe-lucas.webp" type="image/webp">
+                  <img src="assets/felipe-lucas.jpg" width="720" height="900" fetchpriority="high"
+                    alt="Foto de Felipe Lucas Ruediger Lima, sorrindo, de camiseta preta">
+                </picture>
+                <span class="hero-glare" aria-hidden="true"></span>
+              </div>
+              <figcaption class="hero-badge"><span class="status-dot"></span>Aberto a oportunidades</figcaption>
+              <div class="hero-stamp" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <defs>
+                    <path id="stampPath" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"></path>
+                  </defs>
+                  <text>
+                    <textPath href="#stampPath" textLength="280" lengthAdjust="spacing">CÓDIGO COM CONTEXTO • CÓDIGO COM CONTEXTO •</textPath>
+                  </text>
+                </svg>
+                <i class="bi bi-code-slash"></i>
+              </div>
+            </figure>
+          </div>
         </div>
-        <h1 class="reveal delay-1">Felipe Lucas<br><span class="outline">Ruediger Lima.</span></h1>
-        <p class="hero-copy reveal delay-2">Desenvolvedor em formação, movido por tecnologia e curiosidade. Transito
-          entre código, dados e experiência do usuário para transformar problemas reais em soluções digitais.</p>
-        <div class="hero-actions reveal delay-3">
-          <a class="btn-accent" href="cases.html">Conheça meus projetos <i class="bi bi-arrow-up-right"></i></a>
-          <a class="btn-ghost" href="mailto:flruedigerlima@gmail.com"><i class="bi bi-envelope"></i> Vamos conversar</a>
-        </div>
-      </div>
-      <div class="hero-stamp">
-        <div><i class="bi bi-code-slash"></i>IDEIAS EM<br>CONSTRUÇÃO</div>
       </div>
     </section>
 
@@ -725,18 +790,54 @@
     <section class="section-space" id="sobre">
       <div class="container">
         <div class="row g-5 align-items-start">
-          <div class="col-lg-5 reveal">
-            <span class="eyebrow">01 / SOBRE MIM</span>
-            <h2 class="section-title mt-4">Código com<br><span class="accent">contexto.</span></h2>
+          <div class="col-lg-5">
+            <div class="reveal">
+              <span class="eyebrow">01 / SOBRE MIM</span>
+              <h2 class="section-title mt-4">Código com<br><span class="accent">contexto.</span></h2>
+            </div>
+            <div class="avatar-card reveal delay-1" id="avatarCard">
+              <button class="flip" type="button" id="avatarFlip" aria-pressed="false"
+                aria-label="Virar o card entre o avatar e a foto">
+                <span class="flip-inner">
+                  <span class="flip-face flip-front">
+                    <picture>
+                      <source srcset="assets/avatar-notion-faces.webp" type="image/webp">
+                      <img src="assets/avatar-notion-faces.png" width="460" height="460" loading="lazy"
+                        alt="Avatar ilustrado de Felipe no estilo Notion Faces">
+                    </picture>
+                  </span>
+                  <span class="flip-face flip-back">
+                    <picture>
+                      <source srcset="assets/felipe-lucas.webp" type="image/webp">
+                      <img src="assets/felipe-lucas.jpg" width="720" height="900" loading="lazy"
+                        alt="Foto de Felipe Lucas Ruediger Lima">
+                    </picture>
+                  </span>
+                </span>
+              </button>
+              <div class="avatar-text">
+                <span class="avatar-tag">// curiosidade</span>
+                <p>O avatar que uso no GitHub vem da comunidade <b>Notion Faces</b>, voltada a quem trabalha com
+                  UX/UI, front-end e full stack. O cabelo cacheado eu desenhei à parte, para ele ter o meu estilo.</p>
+                <span class="avatar-hint"><i class="bi bi-arrow-repeat"></i> Clique no avatar para virar o card.</span>
+              </div>
+            </div>
           </div>
           <div class="col-lg-7 reveal delay-1">
-            <p class="section-intro mb-4">Sou estudante de Técnico em Informática pelo IFSP e atuo como estagiário de
-              desenvolvimento na Concilig. Gosto de entender o problema antes de partir para a implementação — seja
+            <p class="section-intro mb-4">Sou estudante do Técnico em Informática no IFSP e atuo como estagiário de
+              desenvolvimento na Concilig. Gosto de entender o problema antes de partir para a implementação, seja
               investigando uma regra de negócio, organizando dados ou pensando em como uma pessoa vai usar o que foi
               construído.</p>
             <p class="section-intro">Minha trajetória também passa por empreendedorismo, comunicação e design de
               interfaces. Como fundador do Brassinatura, desenvolvi uma visão de produto que conecta tecnologia,
               conteúdo, identidade e experiência. É nessa interseção que encontro meu jeito de trabalhar.</p>
+            <div class="code-card" id="codeCard" role="figure" aria-label="Resumo em formato de código C#">
+              <div class="code-bar"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span
+                  class="code-file">Felipe.cs</span><button type="button" class="code-replay" id="codeReplay"
+                  aria-label="Digitar o código de novo" title="Digitar de novo"><i
+                    class="bi bi-arrow-counterclockwise"></i></button></div>
+              <pre class="code-body"><code id="codeOut"></code><span class="code-caret" aria-hidden="true"></span></pre>
+            </div>
           </div>
         </div>
         <div class="row g-3 mt-4">
@@ -801,7 +902,7 @@
                 <div class="stack-tile"><i class="devicon-python-plain colored"></i><span
                     class="stack-label">Python</span></div>
               </div>
-              <p class="stack-note">C, Python e Java também fazem parte da minha formação e prática de estudos.</p>
+              <p class="stack-note">Java também faz parte da minha formação e dos meus estudos.</p>
             </div>
           </div>
           <div class="col-lg-6 reveal delay-1">
@@ -829,69 +930,25 @@
                 automação.</p>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-space" id="ai">
-      <div class="container">
-        <div class="row align-items-end mb-5 g-3">
-          <div class="col-lg-7 reveal">
-            <span class="eyebrow">03 / INTELIGÊNCIA ARTIFICIAL</span>
-            <h2 class="section-title mt-4">IAs que potencializam<br>meu <span class="accent">fluxo.</span></h2>
-          </div>
-          <div class="col-lg-5 reveal delay-1">
-            <p class="section-intro mb-0">Ferramentas de IA integradas no dia a dia para desenvolvimento de código,
-              suporte a engenharia, lógica e criação de assets visuais.</p>
-          </div>
-        </div>
-        <div class="row g-3">
-          <div class="col-lg-6 reveal">
-            <div class="stack-panel">
-              <h3><span class="accent mono me-2">01.</span> Código &amp; Assistência</h3>
-              <div class="stack-grid">
-                <div class="stack-tile">
-                  <img src="assets/ClaudeLogo.png" alt="Claude Code" class="custom-icon-img"
-                    onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-                  <i class="bi bi-cpu fs-3 text-muted" style="display:none;"></i>
-                  <span class="stack-label">Claude Code</span>
-                </div>
-                <div class="stack-tile">
-                  <img src="assets/CodexLogo.png" alt="Codex" class="custom-icon-img"
-                    onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-                  <i class="bi bi-code-square fs-3 text-muted" style="display:none;"></i>
-                  <span class="stack-label">Codex</span>
-                </div>
-                <div class="stack-tile">
-                  <img src="assets/GeminiLogo.png" alt="Gemini" class="custom-icon-img"
-                    onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-                  <i class="bi bi-stars fs-3 text-muted" style="display:none;"></i>
-                  <span class="stack-label">Gemini</span>
-                </div>
+          <div class="col-12 reveal delay-2">
+            <div class="stack-panel stack-panel-ai">
+              <div class="ai-head">
+                <h3><span class="accent mono me-2">03.</span> IA no fluxo de trabalho</h3>
+                <p class="stack-note mt-0">Apoio em arquitetura, refatoração, debugging e protótipos visuais. A revisão
+                  e as decisões finais continuam comigo.</p>
               </div>
-              <p class="stack-note">Apoio em arquitetura, refatoração de código, debugging e estruturação de projetos.
-              </p>
-            </div>
-          </div>
-          <div class="col-lg-6 reveal delay-1">
-            <div class="stack-panel">
-              <h3><span class="accent mono me-2">02.</span> Geração de Imagens &amp; Design</h3>
-              <div class="stack-grid">
-                <div class="stack-tile">
-                  <img src="assets/ChatLogo.png" alt="GPT Image 2.6" class="custom-icon-img"
-                    onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-                  <i class="bi bi-palette fs-3 text-muted" style="display:none;"></i>
-                  <span class="stack-label">GPT Image 2.6</span>
-                </div>
-                <div class="stack-tile">
-                  <img src="assets/NanoBanana2Logo.png" alt="Nano Banana 2" class="custom-icon-img"
-                    onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-                  <i class="bi bi-brush fs-3 text-muted" style="display:none;"></i>
-                  <span class="stack-label">Nano Banana 2</span>
-                </div>
+              <div class="stack-grid stack-grid-ai">
+                <div class="stack-tile"><img src="assets/ClaudeLogo.png" alt="" class="custom-icon-img"
+                    loading="lazy"><span class="stack-label">Claude Code</span></div>
+                <div class="stack-tile"><img src="assets/CodexLogo.png" alt="" class="custom-icon-img"
+                    loading="lazy"><span class="stack-label">Codex</span></div>
+                <div class="stack-tile"><img src="assets/GeminiLogo.png" alt="" class="custom-icon-img"
+                    loading="lazy"><span class="stack-label">Gemini</span></div>
+                <div class="stack-tile"><img src="assets/ChatLogo.png" alt="" class="custom-icon-img"
+                    loading="lazy"><span class="stack-label">GPT Image 2.6</span></div>
+                <div class="stack-tile"><img src="assets/NanoBanana2Logo.png" alt="" class="custom-icon-img"
+                    loading="lazy"><span class="stack-label">Nano Banana 2</span></div>
               </div>
-              <p class="stack-note">Criação de elementos visuais, identidade gráfica e prototipagem estética para marcas
-                e interfaces.</p>
             </div>
           </div>
         </div>
@@ -902,13 +959,13 @@
       <div class="container">
         <div class="row g-5">
           <div class="col-lg-5 reveal">
-            <span class="eyebrow">04 / TRAJETÓRIA</span>
+            <span class="eyebrow">03 / TRAJETÓRIA</span>
             <h2 class="section-title mt-4">Experiência que<br><span class="accent">vira repertório.</span></h2>
             <p class="section-intro mt-4">Cada contexto me ensinou uma parte diferente do desenvolvimento: investigar,
               construir, comunicar e pensar na experiência completa.</p>
           </div>
           <div class="col-lg-7">
-            <div class="timeline">
+            <div class="timeline" id="timeline">
               <article class="timeline-item reveal">
                 <div class="project-meta">2026 — atual · Concilig</div>
                 <h3 class="h4 fw-bold mt-2">Estagiário de Desenvolvimento</h3>
@@ -929,12 +986,39 @@
               </article>
               <article class="timeline-item reveal">
                 <div class="project-meta">2024 · Listo Tecnologia</div>
-                <h3 class="h4 fw-bold mt-2">Desenvolvedor de Interface — Freelancer</h3>
+                <h3 class="h4 fw-bold mt-2">Designer de Informação — Freelancer</h3>
                 <p class="text-muted-custom mb-3">Redesign de manuais técnicos e documentações corporativas, com foco em
                   hierarquia visual, clareza da informação e organização estrutural de conteúdos.</p>
                 <span class="chip">Design de informação</span><span class="chip">Documentação</span><span
                   class="chip">Usabilidade</span>
               </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-space" id="formacao">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5 reveal">
+            <span class="eyebrow">04 / FORMAÇÃO</span>
+            <h2 class="section-title mt-4">Aprender faz<br>parte do <span class="accent">processo.</span></h2>
+          </div>
+          <div class="col-lg-7">
+            <div class="education-line reveal"><small>IFSP · CAMPUS BAURU · EM ANDAMENTO</small>
+              <h3>Técnico em Informática</h3>
+              <p>Formação técnica com fundamentos de programação, sistemas, banco de dados e desenvolvimento de
+                soluções.</p>
+            </div>
+            <div class="education-line reveal delay-1"><small>FORMAÇÃO COMPLEMENTAR</small>
+              <h3>Desenvolvimento TOTVS Fluig</h3>
+              <p>Treinamento de 70 horas em desenvolvimento na plataforma Fluig, em parceria com a SMS.Tech e a
+                Concilig.</p>
+            </div>
+            <div class="education-line reveal delay-2"><small>DESENVOLVIMENTO PESSOAL</small>
+              <h3>Dale Carnegie</h3>
+              <p>Estudos voltados à comunicação, relacionamento interpessoal e colaboração.</p>
             </div>
           </div>
         </div>
@@ -1091,155 +1175,173 @@
         </div>
         <div class="reveal mb-4">
           <div class="book-tabs" role="tablist">
-            <button class="book-tab-btn active" onclick="switchBookTab(event, 'uxui')" role="tab">UX / UI</button>
-            <button class="book-tab-btn" onclick="switchBookTab(event, 'softskills')" role="tab">Softskills</button>
-            <button class="book-tab-btn" onclick="switchBookTab(event, 'design')" role="tab">Design</button>
+            <button type="button" class="book-tab-btn active" onclick="switchBookTab(event, 'uxui')" role="tab"
+              aria-selected="true" aria-controls="uxui">UX / UI</button>
+            <button type="button" class="book-tab-btn" onclick="switchBookTab(event, 'softskills')" role="tab"
+              aria-selected="false" aria-controls="softskills">Softskills</button>
+            <button type="button" class="book-tab-btn" onclick="switchBookTab(event, 'design')" role="tab"
+              aria-selected="false" aria-controls="design">Design</button>
           </div>
         </div>
-        <div id="uxui" class="book-category-pane active row g-4">
+        <div id="uxui" class="book-category-pane active row g-4" role="tabpanel">
           <div class="col-6 col-md-4 col-lg-3 reveal">
-            <article class="book-card" data-bs-toggle="modal" data-bs-target="#bookModal"
-              data-title="O Design de O Dia a Dia" data-author="Don Norman"
-              data-review="Uma leitura essencial sobre usabilidade, affordance e como o design de produtos deve guiar intuitivamente as ações humanas."
+            <article class="book-card" tabindex="0" role="button" data-bs-toggle="modal" data-bs-target="#bookModal"
+              data-title="O Design do Dia a Dia" data-author="Don Norman"
+              data-review="Clássico sobre como as pessoas entendem os objetos que usam. Conceitos como affordance, significantes e feedback explicam por que tantos erros são culpa do design, e não de quem usa."
               data-img="assets/DonaldBookClose.png">
-              <img class="book-cover" src="assets/DonaldBookClose.png" alt="Capa do livro 1" loading="lazy"
-                onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+              <div class="book-cover-wrap">
+                <img class="book-cover" src="assets/DonaldBookClose.png" width="640" height="640" alt="" loading="lazy"
+                  onerror="this.parentNode.style.display='none';this.parentNode.nextElementSibling.style.display='grid'">
+              </div>
               <div class="book-cover-placeholder" style="display:none"><i class="bi bi-book book-placeholder-icon"></i>
               </div>
               <div class="book-body">
                 <div class="book-rating">UX / UI</div>
                 <h3>O Design do Dia a Dia</h3>
                 <p>Don Norman</p>
-                <p class="mt-1">Leitura fundamental sobre usabilidade.</p>
+                <p class="mt-1">Por que objetos e interfaces confundem, e como projetar para as pessoas.</p>
               </div>
             </article>
           </div>
           <div class="col-6 col-md-4 col-lg-3 reveal delay-1">
-            <article class="book-card" data-bs-toggle="modal" data-bs-target="#bookModal" data-title="Design Thinking"
-              data-author="Tim Brown"
-              data-review="Aborda conceitos diretos sobre usabilidade na Web, enfatizando que os sites devem ser intuitivos e óbvios."
+            <article class="book-card" tabindex="0" role="button" data-bs-toggle="modal" data-bs-target="#bookModal"
+              data-title="Design Thinking" data-author="Tim Brown"
+              data-review="Tim Brown, da IDEO, mostra como empatia, protótipos rápidos e iteração ajudam a resolver problemas além do produto: em serviços, processos e organizações."
               data-img="assets/TimBookClose.png">
-              <img class="book-cover" src="assets/TimBookClose.png" alt="Capa do livro 2" loading="lazy"
-                onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+              <div class="book-cover-wrap">
+                <img class="book-cover" src="assets/TimBookClose.png" width="640" height="640" alt="" loading="lazy"
+                  onerror="this.parentNode.style.display='none';this.parentNode.nextElementSibling.style.display='grid'">
+              </div>
               <div class="book-cover-placeholder" style="display:none"><i class="bi bi-book book-placeholder-icon"></i>
               </div>
               <div class="book-body">
                 <div class="book-rating">UX / UI</div>
                 <h3>Design Thinking</h3>
                 <p>Tim Brown</p>
-                <p class="mt-1">Guia prático de usabilidade web.</p>
+                <p class="mt-1">O olhar do design aplicado à inovação.</p>
               </div>
             </article>
           </div>
-          <div class="col-6 col-md-4 col-lg-3 reveal delay-1">
-            <article class="book-card" data-bs-toggle="modal" data-bs-target="#bookModal" data-title="Princípios de UX"
-              data-author="Daniel Furtado"
-              data-review="Aborda conceitos diretos sobre usabilidade na Web, enfatizando que os sites devem ser intuitivos e óbvios."
+          <div class="col-6 col-md-4 col-lg-3 reveal delay-2">
+            <article class="book-card" tabindex="0" role="button" data-bs-toggle="modal" data-bs-target="#bookModal"
+              data-title="Princípios de UX" data-author="Daniel Furtado"
+              data-review="Uma base sobre experiência do usuário: entender quem usa, organizar a informação e validar soluções antes de investir no desenvolvimento."
               data-img="assets/FurtadoBookClose.png">
-              <img class="book-cover" src="assets/FurtadoBookClose.png" alt="Capa do livro 2" loading="lazy"
-                onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+              <div class="book-cover-wrap">
+                <img class="book-cover" src="assets/FurtadoBookClose.png" width="640" height="640" alt="" loading="lazy"
+                  onerror="this.parentNode.style.display='none';this.parentNode.nextElementSibling.style.display='grid'">
+              </div>
               <div class="book-cover-placeholder" style="display:none"><i class="bi bi-book book-placeholder-icon"></i>
               </div>
               <div class="book-body">
                 <div class="book-rating">UX / UI</div>
                 <h3>Princípios de UX</h3>
                 <p>Daniel Furtado</p>
-                <p class="mt-1">Guia prático de usabilidade web.</p>
+                <p class="mt-1">Fundamentos de experiência do usuário.</p>
               </div>
             </article>
           </div>
-          <div class="col-6 col-md-4 col-lg-3 reveal delay-1">
-            <article class="book-card" data-bs-toggle="modal" data-bs-target="#bookModal" data-title="Líder e Designer"
-              data-author="Victor Zanin"
-              data-review="Aborda conceitos diretos sobre usabilidade na Web, enfatizando que os sites devem ser intuitivos e óbvios."
+          <div class="col-6 col-md-4 col-lg-3 reveal delay-3">
+            <article class="book-card" tabindex="0" role="button" data-bs-toggle="modal" data-bs-target="#bookModal"
+              data-title="Líder e Designer" data-author="Victor Zanini"
+              data-review="Sobre o caminho de designer a líder: conduzir pessoas, defender decisões de design e criar um ambiente em que o time consiga fazer um bom trabalho."
               data-img="assets/ZaniniBookClose.png">
-              <img class="book-cover" src="assets/ZaniniBookClose.png" alt="Capa do livro 2" loading="lazy"
-                onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+              <div class="book-cover-wrap">
+                <img class="book-cover" src="assets/ZaniniBookClose.png" width="640" height="640" alt="" loading="lazy"
+                  onerror="this.parentNode.style.display='none';this.parentNode.nextElementSibling.style.display='grid'">
+              </div>
               <div class="book-cover-placeholder" style="display:none"><i class="bi bi-book book-placeholder-icon"></i>
               </div>
               <div class="book-body">
                 <div class="book-rating">UX / UI</div>
                 <h3>Líder e Designer</h3>
-                <p>Victor Zanin</p>
-                <p class="mt-1">Guia prático de usabilidade web.</p>
+                <p>Victor Zanini</p>
+                <p class="mt-1">Liderança em times de design.</p>
               </div>
             </article>
           </div>
         </div>
-        <div id="softskills" class="book-category-pane row g-4">
+        <div id="softskills" class="book-category-pane row g-4" role="tabpanel">
           <div class="col-6 col-md-4 col-lg-3 reveal">
-            <article class="book-card" data-bs-toggle="modal" data-bs-target="#bookModal"
+            <article class="book-card" tabindex="0" role="button" data-bs-toggle="modal" data-bs-target="#bookModal"
               data-title="Como Fazer Amigos e Influenciar Pessoas" data-author="Dale Carnegie"
-              data-review="Grandes lições sobre comunicação interpessoal, empatia e como lidar com pessoas de forma construtiva."
+              data-review="Um clássico sobre relações humanas: ouvir com interesse genuíno, lembrar o nome das pessoas, evitar críticas e enxergar o ponto de vista do outro. Lições simples que pesam muito no trabalho em equipe."
               data-img="assets/DaleBookClose.png">
-              <img class="book-cover" src="assets/DaleBookClose.png" alt="Capa do livro 3" loading="lazy"
-                onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+              <div class="book-cover-wrap">
+                <img class="book-cover" src="assets/DaleBookClose.png" width="640" height="640" alt="" loading="lazy"
+                  onerror="this.parentNode.style.display='none';this.parentNode.nextElementSibling.style.display='grid'">
+              </div>
               <div class="book-cover-placeholder" style="display:none"><i class="bi bi-book book-placeholder-icon"></i>
               </div>
               <div class="book-body">
                 <div class="book-rating">Softskills</div>
-                <h3>Como Fazer Amigos</h3>
+                <h3>Como Fazer Amigos e Influenciar Pessoas</h3>
                 <p>Dale Carnegie</p>
-                <p class="mt-1">Relacionamento e comunicação.</p>
+                <p class="mt-1">Princípios clássicos de relacionamento e comunicação.</p>
               </div>
             </article>
           </div>
-          <div class="col-6 col-md-4 col-lg-3 reveal">
-            <article class="book-card" data-bs-toggle="modal" data-bs-target="#bookModal" data-title="Escutatória"
-              data-author="Dale Carnegie"
-              data-review="Grandes lições sobre comunicação interpessoal, empatia e como lidar com pessoas de forma construtiva."
+          <div class="col-6 col-md-4 col-lg-3 reveal delay-1">
+            <article class="book-card" tabindex="0" role="button" data-bs-toggle="modal" data-bs-target="#bookModal"
+              data-title="Escutatória" data-author=""
+              data-review="Sobre escutar de verdade: dar atenção a quem fala antes de pensar na resposta. Um hábito que melhora conversas, feedbacks e o trabalho em equipe."
               data-img="assets/BrienBookClose.png">
-              <img class="book-cover" src="assets/BrienBookClose.png" alt="Capa do livro 3" loading="lazy"
-                onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+              <div class="book-cover-wrap">
+                <img class="book-cover" src="assets/BrienBookClose.png" width="640" height="640" alt="" loading="lazy"
+                  onerror="this.parentNode.style.display='none';this.parentNode.nextElementSibling.style.display='grid'">
+              </div>
               <div class="book-cover-placeholder" style="display:none"><i class="bi bi-book book-placeholder-icon"></i>
               </div>
               <div class="book-body">
                 <div class="book-rating">Softskills</div>
                 <h3>Escutatória</h3>
-                <p>Dale Carnegie</p>
-                <p class="mt-1">Relacionamento e comunicação.</p>
+                <p class="mt-1">A arte de ouvir antes de falar.</p>
               </div>
             </article>
           </div>
         </div>
-        <div id="design" class="book-category-pane row g-4">
+        <div id="design" class="book-category-pane row g-4" role="tabpanel">
           <div class="col-6 col-md-4 col-lg-3 reveal">
-            <article class="book-card" data-bs-toggle="modal" data-bs-target="#bookModal"
+            <article class="book-card" tabindex="0" role="button" data-bs-toggle="modal" data-bs-target="#bookModal"
               data-title="O Design como Storytelling" data-author="Ellen Lupton"
-              data-review="Reflexões criativas sobre inspiração, originalidade e o processo de construir repertório visual e prático."
+              data-review="Ellen Lupton usa princípios de narrativa, como o arco dramático e a jornada do herói, para mostrar como o design conduz a experiência de quem usa."
               data-img="assets/EllenBookClose.png">
-              <img class="book-cover" src="assets/EllenBookClose.png" alt="Capa do livro 4" loading="lazy"
-                onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+              <div class="book-cover-wrap">
+                <img class="book-cover" src="assets/EllenBookClose.png" width="640" height="640" alt="" loading="lazy"
+                  onerror="this.parentNode.style.display='none';this.parentNode.nextElementSibling.style.display='grid'">
+              </div>
               <div class="book-cover-placeholder" style="display:none"><i class="bi bi-book book-placeholder-icon"></i>
               </div>
               <div class="book-body">
                 <div class="book-rating">Design</div>
                 <h3>O Design como Storytelling</h3>
                 <p>Ellen Lupton</p>
-                <p class="mt-1">Criatividade e repertório.</p>
+                <p class="mt-1">Narrativa como ferramenta de design.</p>
               </div>
             </article>
           </div>
-          <div class="col-6 col-md-4 col-lg-3 reveal">
-            <article class="book-card" data-bs-toggle="modal" data-bs-target="#bookModal"
+          <div class="col-6 col-md-4 col-lg-3 reveal delay-1">
+            <article class="book-card" tabindex="0" role="button" data-bs-toggle="modal" data-bs-target="#bookModal"
               data-title="O Manual do Designer Competente" data-author="Diego Rangel"
-              data-review="Reflexões criativas sobre inspiração, originalidade e o processo de construir repertório visual e prático."
+              data-review="Conselhos práticos sobre a rotina de quem trabalha com design: processo, comunicação e responsabilidade com o próprio trabalho."
               data-img="assets/DiegoBookClose.png">
-              <img class="book-cover" src="assets/DiegoBookClose.png" alt="Capa do livro 4" loading="lazy"
-                onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+              <div class="book-cover-wrap">
+                <img class="book-cover" src="assets/DiegoBookClose.png" width="640" height="640" alt="" loading="lazy"
+                  onerror="this.parentNode.style.display='none';this.parentNode.nextElementSibling.style.display='grid'">
+              </div>
               <div class="book-cover-placeholder" style="display:none"><i class="bi bi-book book-placeholder-icon"></i>
               </div>
               <div class="book-body">
                 <div class="book-rating">Design</div>
                 <h3>O Manual do Designer Competente</h3>
                 <p>Diego Rangel</p>
-                <p class="mt-1">Criatividade e repertório.</p>
+                <p class="mt-1">Postura e prática profissional em design.</p>
               </div>
             </article>
           </div>
         </div>
-        <p class="text-muted-custom small mt-4"><i class="bi bi-info-circle me-2 accent"></i>Clique em qualquer card de
-          livro para abrir a resenha detalhada.</p>
+        <p class="text-muted-custom small mt-4"><i class="bi bi-info-circle me-2 accent"></i>Clique em um livro para
+          ver do que ele trata.</p>
       </div>
     </section>
 
@@ -1247,7 +1349,7 @@
       <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content">
           <div class="modal-header">
-            <span class="eyebrow m-0" id="bookModalLabel">Detalhes da Leitura</span>
+            <span class="eyebrow m-0" id="bookModalLabel">Estante</span>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
           </div>
           <div class="modal-body p-4 p-md-5">
@@ -1257,7 +1359,7 @@
                   class="rounded-4 overflow-hidden border border-secondary border-opacity-25 shadow-sm"></div>
               </div>
               <div class="col-md-7">
-                <div class="book-rating mb-2">Resenha &amp; Reflexão</div>
+                <div class="book-rating mb-2">Sobre o livro</div>
                 <h2 id="modalBookTitle" class="h3 fw-bold mb-1">Título do Livro</h2>
                 <p id="modalBookAuthor" class="text-muted-custom mb-4 font-monospace small">Autor</p>
                 <hr class="border-secondary opacity-25 mb-4">
@@ -1272,45 +1374,26 @@
       </div>
     </div>
 
-    <section class="section-space" id="formacao">
-      <div class="container">
-        <div class="row g-5">
-          <div class="col-lg-5 reveal">
-            <span class="eyebrow">07 / FORMAÇÃO</span>
-            <h2 class="section-title mt-4">Aprender faz<br>parte do <span class="accent">processo.</span></h2>
-          </div>
-          <div class="col-lg-7 reveal delay-1">
-            <div class="education-line"><small>IFSP · CAMPUS BAURU</small>
-              <h3>Técnico em Informática</h3>
-              <p>Formação técnica com fundamentos de programação, sistemas, banco de dados e desenvolvimento de
-                soluções.</p>
-            </div>
-            <div class="education-line"><small>FORMAÇÃO COMPLEMENTAR</small>
-              <h3>Desenvolvimento TOTVS Fluig</h3>
-              <p>Treinamento de 70 horas em desenvolvimento na plataforma Fluig, em parceria com a SMS.Tech e a
-                Concilig.</p>
-            </div>
-            <div class="education-line"><small>DESENVOLVIMENTO PESSOAL</small>
-              <h3>Dale Carnegie</h3>
-              <p>Estudos voltados à comunicação, relacionamento interpessoal e colaboração.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section-space" id="contato">
       <div class="container">
         <div class="contact-box reveal">
-          <span class="eyebrow">08 / CONTATO</span>
+          <span class="eyebrow">07 / CONTATO</span>
           <h2 class="mt-4 mb-4">Tem um desafio?<br><span class="accent">Vamos conversar.</span></h2>
-          <p class="section-intro mb-4">Estou aberto a oportunidades em desenvolvimento de software, projetos digitais e
-            colaboração com pessoas que gostam de transformar ideias em soluções.</p>
-          <a class="btn-accent" href="mailto:flruedigerlima@gmail.com">Entre em contato <i
-              class="bi bi-arrow-up-right"></i></a>
-          <div class="mt-4">
+          <p class="section-intro mb-4">Estou aberto a oportunidades em desenvolvimento de software. Se você tem uma
+            vaga, um projeto ou quer trocar uma ideia, me chame por e-mail ou pelo LinkedIn.</p>
+          <div class="contact-actions">
+            <a class="btn-accent magnetic" href="mailto:flruedigerlima@gmail.com">Entre em contato <i
+                class="bi bi-arrow-up-right"></i></a>
+            <a class="btn-ghost" href="https://www.linkedin.com/in/felipe-lucas-ruediger-lima/" target="_blank"
+              rel="noopener"><i class="bi bi-linkedin"></i> LinkedIn</a>
+            <a class="btn-ghost" href="https://github.com/flruedigerlima" target="_blank" rel="noopener"><i
+                class="bi bi-github"></i> GitHub</a>
+          </div>
+          <div class="mt-4 contact-details">
             <a class="contact-detail" href="mailto:flruedigerlima@gmail.com"><i class="bi bi-envelope"></i>
               flruedigerlima@gmail.com</a>
+            <button type="button" class="copy-btn" id="copyEmail" data-copy="flruedigerlima@gmail.com"><i
+                class="bi bi-copy" aria-hidden="true"></i><span>Copiar e-mail</span></button>
             <a class="contact-detail" href="tel:+5514997979301"><i class="bi bi-telephone"></i> (14) 99797-9301</a>
           </div>
         </div>
@@ -1321,7 +1404,10 @@
   <footer>
     <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
       <span>© <span id="year"></span> FELIPE LUCAS RUEDIGER LIMA</span>
-      <span>FEITO COM CURIOSIDADE E CAFÉ <span class="accent">✳</span></span>
+      <span class="footer-links"><a href="https://github.com/flruedigerlima" target="_blank"
+          rel="noopener">GITHUB</a><a href="https://www.linkedin.com/in/felipe-lucas-ruediger-lima/" target="_blank"
+          rel="noopener">LINKEDIN</a></span>
+      <span>FEITO COM CURIOSIDADE E CAFÉ <span class="accent spin-star">✳</span></span>
     </div>
   </footer>
 
@@ -1330,26 +1416,33 @@
   <script>
     // Abas da estante
     function switchBookTab(event, categoryId) {
-      document.querySelectorAll('.book-tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.book-tab-btn').forEach(btn => { btn.classList.remove('active'); btn.setAttribute('aria-selected', 'false'); });
       document.querySelectorAll('.book-category-pane').forEach(pane => pane.classList.remove('active'));
       event.currentTarget.classList.add('active');
+      event.currentTarget.setAttribute('aria-selected', 'true');
       document.getElementById(categoryId).classList.add('active');
     }
     // Modal dos livros
     (() => {
       const bookModal = document.getElementById('bookModal');
       if (!bookModal) return;
+      // cards também abrem pelo teclado (Enter ou Espaço)
+      document.querySelectorAll('.book-card').forEach(card => card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bootstrap.Modal.getOrCreateInstance(bookModal).show(card); }
+      }));
       bookModal.addEventListener('show.bs.modal', event => {
         const card = event.relatedTarget;
-        const title = card.getAttribute('data-title'), imgSrc = card.getAttribute('data-img');
+        if (!card) return;
+        const title = card.getAttribute('data-title'), imgSrc = card.getAttribute('data-img'), author = card.getAttribute('data-author');
         document.getElementById('modalBookTitle').textContent = title;
-        document.getElementById('modalBookAuthor').textContent = card.getAttribute('data-author');
+        const au = document.getElementById('modalBookAuthor');
+        au.textContent = author; au.hidden = !author;
         document.getElementById('modalBookReview').textContent = card.getAttribute('data-review');
         const cover = document.getElementById('modalCoverContainer'), img = card.querySelector('img.book-cover');
-        if (img && img.complete && img.naturalHeight !== 0 && getComputedStyle(img).display !== 'none') {
-          cover.innerHTML = `<img src="${imgSrc}" class="w-100 h-auto object-fit-cover" style="aspect-ratio:3/4" alt="${title}">`;
+        if (img && img.complete && img.naturalHeight !== 0) {
+          cover.innerHTML = `<img src="${imgSrc}" class="w-100 h-auto object-fit-cover modal-cover" style="aspect-ratio:3/4" alt="">`;
         } else {
-          cover.innerHTML = '<div class="d-grid place-items-center py-5" style="aspect-ratio:3/4;background:var(--surface-2)"><i class="bi bi-book book-placeholder-icon" style="font-size:3.5rem">Capa indisponível</i></div>';
+          cover.innerHTML = '<div class="d-grid place-items-center py-5" style="aspect-ratio:3/4;background:var(--surface-2)"><i class="bi bi-book book-placeholder-icon" style="font-size:3.5rem"></i></div>';
         }
       });
     })();
