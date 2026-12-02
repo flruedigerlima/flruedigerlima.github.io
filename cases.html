@@ -4,6 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10110e">
   <title>Fluig Tracker — Case · Felipe Lucas Ruediger Lima</title>
   <meta name="description"
     content="Case: Fluig Tracker, extensão para VS Code que transforma cada exportação do Fluig em um commit no GitHub.">
@@ -12,31 +13,17 @@
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <script>document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark'</script>
+  <link href="site.css" rel="stylesheet">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark' } catch (e) { }</script>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #10110e;
-      --sf: #171914;
-      --sf2: #1d2019;
-      --ink: #f4f2e9;
-      --mt: #a5a89a;
-      --ln: rgba(244, 242, 233, .13);
-      --a: #d9ff52;
-      --mono: "DM Mono", ui-monospace, monospace;
-      --sans: "Manrope", system-ui, sans-serif
-    }
-
-    [data-theme=light] {
-      color-scheme: light;
-      --bg: #f4f3ed;
-      --sf: #fff;
-      --sf2: #eceee5;
-      --ink: #171914;
-      --mt: #656b5c;
-      --ln: rgba(23, 25, 20, .14);
-      --a: #6f9411
+      --sf: var(--surface);
+      --sf2: var(--surface-2);
+      --mt: var(--muted);
+      --ln: var(--line);
+      --a: var(--accent)
     }
 
     * {
@@ -47,88 +34,14 @@
       scroll-behavior: smooth
     }
 
-    body {
-      margin: 0;
-      background: radial-gradient(ellipse at 80% 0, color-mix(in srgb, var(--a) 9%, transparent), transparent 30rem), var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      overflow-x: hidden
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none
-    }
-
     .wrap {
       max-width: 1120px;
       margin: auto;
-      padding: 0 20px
-    }
-
-    #sp {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: var(--a);
-      transform-origin: 0 50%;
-      transform: scaleX(var(--sp, 0));
-      z-index: 60
-    }
-
-    .top {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px max(20px, calc((100% - 1120px)/2 + 20px));
-      backdrop-filter: blur(16px);
-      background: color-mix(in srgb, var(--bg) 78%, transparent);
-      border-bottom: 1px solid var(--ln)
-    }
-
-    .back {
-      font: .76rem var(--mono);
-      color: var(--mt);
-      transition: .2s
-    }
-
-    .back:hover {
-      color: var(--a)
-    }
-
-    .brand {
-      font-weight: 800;
-      letter-spacing: -.07em;
-      font-size: 1.15rem
-    }
-
-    .brand span {
-      color: var(--a)
-    }
-
-    .th {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid var(--ln);
-      background: transparent;
-      color: var(--ink);
-      cursor: pointer;
-      transition: .25s
-    }
-
-    .th:hover {
-      color: var(--a);
-      border-color: var(--a)
+      padding: 0 12px
     }
 
     .hc {
-      padding: 80px 20px 40px
+      padding: 150px 12px 40px
     }
 
     .tags {
@@ -161,7 +74,7 @@
       -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 62%, transparent)
     }
 
-    .lead {
+    .case-lead {
       max-width: 640px;
       color: var(--mt);
       line-height: 1.85;
@@ -176,7 +89,7 @@
       margin-top: 28px
     }
 
-    .btn {
+    .cbtn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -187,30 +100,30 @@
       transition: .25s
     }
 
-    .btn:hover {
+    .cbtn:hover {
       border-color: var(--a);
       color: var(--a);
       transform: translateY(-3px)
     }
 
-    .btn.a {
+    .cbtn.a {
       background: var(--a);
       border-color: var(--a);
       color: #171914
     }
 
-    .btn.a:hover {
+    .cbtn.a:hover {
       color: #171914;
       box-shadow: 0 12px 35px color-mix(in srgb, var(--a) 22%, transparent)
     }
 
-    [data-theme=light] .btn.a {
+    [data-theme=light] .cbtn.a {
       background: #171914;
       border-color: #171914;
       color: #fff
     }
 
-    [data-theme=light] .btn.a:hover {
+    [data-theme=light] .cbtn.a:hover {
       color: #fff
     }
 
@@ -426,7 +339,7 @@
       gap: 10px
     }
 
-    .chip {
+    .schip {
       font: .72rem var(--mono);
       padding: 6px 12px;
       border-radius: 99px;
@@ -436,12 +349,12 @@
       white-space: nowrap
     }
 
-    .chip.bad {
+    .schip.bad {
       color: #ffb347;
       border-color: rgba(255, 179, 71, .55)
     }
 
-    .chip.ok {
+    .schip.ok {
       color: var(--a);
       border-color: color-mix(in srgb, var(--a) 55%, transparent)
     }
@@ -914,13 +827,6 @@
       line-height: 1.7
     }
 
-    footer {
-      padding: 30px 0;
-      border-top: 1px solid var(--ln);
-      color: var(--mt);
-      font: .72rem var(--mono)
-    }
-
     @media(max-width:767.98px) {
       .slack {
         grid-template-columns: 1fr
@@ -1074,7 +980,7 @@
       background: var(--v-bg)
     }
 
-    .tb {
+    .vtb {
       height: 30px;
       flex: none;
       display: flex;
@@ -1086,7 +992,7 @@
       font-size: 12px
     }
 
-    .tb .pl {
+    .vtb .pl {
       margin: 0 auto;
       padding: 2px 60px;
       border: 1px solid var(--v-bd);
@@ -1204,8 +1110,9 @@
 
     .ed kbd {
       background: none;
+      padding: 0;
       color: var(--v-mut);
-      font: 12px inherit
+      font: 12px "Segoe UI", system-ui, sans-serif
     }
 
     .st {
@@ -1829,22 +1736,48 @@
 </head>
 
 <body>
-  <div id="sp"></div>
-  <nav class="top"><a class="back" href="index.html#cases"><i class="bi bi-arrow-left"></i> PORTFÓLIO</a><a
-      class="brand" href="index.html">FL<span>.</span></a><button class="th" id="th" type="button"
-      aria-label="Alternar tema"><i class="bi bi-sun-fill"></i></button></nav>
+  <nav class="navbar navbar-expand-lg site-nav" id="siteNav" aria-label="Navegação principal">
+    <div class="container nav-inner">
+      <a class="navbar-brand brand-mark" href="index.html#inicio"
+        aria-label="Felipe Ruediger, início">FL<span>.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Abrir navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+        <div class="navbar-nav align-items-lg-center">
+          <a class="nav-link" href="index.html#sobre">SOBRE</a>
+          <a class="nav-link" href="index.html#stack">STACK</a>
+          <a class="nav-link" href="index.html#ai">IAs</a>
+          <a class="nav-link" href="index.html#experiencia">EXPERIÊNCIA</a>
+          <a class="nav-link active" aria-current="page" href="cases.html">CASES</a>
+          <a class="nav-link" href="cases.html#projetos">PROJETOS</a>
+          <a class="nav-link" href="index.html#livros">LIVROS</a>
+          <a class="nav-link" href="index.html#contato">CONTATO</a>
+        </div>
+        <button class="theme-toggle ms-lg-3 mt-3 mt-lg-0" id="themeToggle" type="button" aria-label="Ativar tema claro"
+          title="Alternar tema">
+          <i class="bi bi-sun-fill" id="themeIcon" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="lang-sw" role="group" aria-label="Idioma / Language">
+        <button type="button" data-l="pt" lang="pt" aria-label="Português" class="on"
+          aria-pressed="true">PT</button><button type="button" data-l="en" lang="en" aria-label="English"
+          aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </nav>
 
   <header class="wrap hc">
     <div class="tags rv"><span>Case 01</span><span>Extensão VS Code</span><span>Git</span><span>Automação</span></div>
     <h1 class="rv">Fluig <span class="o">Tracker.</span></h1>
-    <p class="lead rv">Versão comunitária da extensão Fluig para VS Code, com integração Git: cada exportação
+    <p class="case-lead rv">Versão comunitária da extensão Fluig para VS Code, com integração Git: cada exportação
       bem-sucedida vira, sozinha, um commit enviado ao GitHub. O fim da pergunta "quem mexeu nesse processo por
       último?".</p>
-    <div class="acts rv"><a class="btn a" href="#cenas">Ver a história <i class="bi bi-arrow-down"></i></a>
-      <!-- TROQUE pelos links reais -->
-      <a class="btn" href="https://github.com/flruedigerlima/fluig-tracker-log" target="_blank" rel="noopener"><i class="bi bi-github"></i>
-        Repositório</a>
-      <a class="btn" href="https://github.com/fluiggers/fluig-vscode-extension" target="_blank" rel="noopener">Projeto
+    <div class="acts rv"><a class="cbtn a" href="#cenas">Ver a história <i class="bi bi-arrow-down"></i></a>
+      <a class="cbtn" href="https://github.com/flruedigerlima/fluig-tracker-log" target="_blank" rel="noopener"><i
+          class="bi bi-github"></i> Repositório</a>
+      <a class="cbtn" href="https://github.com/fluiggers/fluig-vscode-extension" target="_blank" rel="noopener">Projeto
         original <i class="bi bi-arrow-up-right"></i></a>
     </div>
     <div class="pipe rv" aria-label="Fluig, exportação, commit, push e GitHub">
@@ -1867,7 +1800,7 @@
         <div class="sbar">
           <div class="seg" role="group" aria-label="Cenas"><button type="button" class="on">Antes · no
               Slack</button><button type="button">Depois · no GitHub</button></div>
-          <div class="ctl"><span class="chip" id="chip">⏱ …</span><button type="button" class="rb" id="replay"><i
+          <div class="ctl"><span class="schip" id="chip">⏱ …</span><button type="button" class="rb" id="replay"><i
                 class="bi bi-arrow-repeat"></i> Reiniciar</button></div>
         </div>
 
@@ -1942,7 +1875,7 @@
         <div class="dv-wrap" id="dwrap">
           <div class="dv" id="dv" data-sc="vs">
             <div class="sc vsc">
-              <div class="tb">
+              <div class="vtb">
                 <span>File</span><span>Edit</span><span>Selection</span><span>View</span><span>Go</span><span>Run</span><span>···</span><span
                   class="pl">workSpaceTest (Workspace)</span><i class="bi bi-dash-lg"></i><i class="bi bi-square"></i><i
                   class="bi bi-x-lg"></i></div>
@@ -2047,59 +1980,141 @@
     </div>
   </section>
 
+  <section class="section-space" id="projetos">
+    <div class="container">
+      <div class="row align-items-end mb-5 g-3">
+        <div class="col-lg-7 reveal">
+          <span class="eyebrow">// PROJETOS</span>
+          <h2 class="section-title mt-4">Ideias que saíram<br><span class="accent">do papel.</span></h2>
+        </div>
+        <div class="col-lg-5 reveal delay-1">
+          <p class="section-intro mb-0">Projetos que mostram diferentes lados do meu trabalho — do desenvolvimento de
+            software à construção de produtos e experiências digitais.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6 reveal">
+          <article class="project-card">
+            <div class="project-visual"><i class="bi bi-shield-check project-symbol"></i></div>
+            <div class="project-body">
+              <div class="project-meta">Projeto Integrador · IFSP · 2026</div>
+              <h3>Verifica Links</h3>
+              <p>Plataforma para análise de URLs potencialmente maliciosas, com o objetivo de ajudar usuários a
+                reconhecer riscos antes de acessar um link. Projeto com backend em Node.js/Express e integração com
+                serviços de análise de segurança.</p>
+              <span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">APIs</span><span
+                class="chip">Cibersegurança</span>
+              <a class="project-link" href="https://github.com/" target="_blank" rel="noopener">Adicionar repositório <i
+                  class="bi bi-arrow-up-right"></i></a>
+            </div>
+          </article>
+        </div>
+        <div class="col-lg-6 reveal delay-1">
+          <article class="project-card">
+            <div class="project-visual"><i class="bi bi-compass project-symbol"></i></div>
+            <div class="project-body">
+              <div class="project-meta">Produto digital · 2023–2025</div>
+              <h3>Brassinatura</h3>
+              <p>Hub vocacional pensado para aproximar pessoas do universo das profissões. Atuei na concepção do
+                produto, identidade, conteúdo e experiência digital, incluindo recursos como entrevistas profissionais e
+                agenda de eventos.</p>
+              <span class="chip">JavaScript</span><span class="chip">Google Calendar API</span><span class="chip">UX /
+                UI</span><span class="chip">Branding</span>
+              <a class="project-link" href="index.html#contato">Quero apresentar o projeto <i
+                  class="bi bi-arrow-up-right"></i></a>
+            </div>
+          </article>
+        </div>
+        <div class="col-lg-6 reveal">
+          <article class="project-card">
+            <div class="project-visual"><i class="bi bi-controller project-symbol"></i></div>
+            <div class="project-body">
+              <div class="project-meta">Projeto web · Aimu</div>
+              <h3>Aimu — experiências para o universo gamer</h3>
+              <p>Desenvolvimento de uma presença digital para uma marca criativa voltada ao público gamer, explorando
+                apresentação de serviços, portfólio visual, animações e interações com foco em responsividade.</p>
+              <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span
+                class="chip">Motion</span>
+              <a class="project-link" href="index.html#contato">Ver detalhes em conversa <i
+                  class="bi bi-arrow-up-right"></i></a>
+            </div>
+          </article>
+        </div>
+        <div class="col-lg-6 reveal delay-1">
+          <article class="project-card">
+            <div class="project-visual"><i class="bi bi-journal-code project-symbol"></i></div>
+            <div class="project-body">
+              <div class="project-meta">Formação técnica · IFSP</div>
+              <h3>Projetos e experimentos</h3>
+              <p>Exercícios e projetos acadêmicos que consolidam fundamentos de programação, lógica, estruturas de
+                dados, banco de dados e desenvolvimento de aplicações.</p>
+              <span class="chip">C</span><span class="chip">Python</span><span class="chip">Java</span><span
+                class="chip">SQL</span>
+              <a class="project-link" href="https://github.com/" target="_blank" rel="noopener">Adicionar GitHub <i
+                  class="bi bi-arrow-up-right"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <p class="text-muted-custom small mt-4"><i class="bi bi-info-circle me-2 accent"></i>Os links de GitHub estão como
+        pontos de edição: substitua pelos repositórios reais antes de publicar.</p>
+    </div>
+  </section>
+
   <footer>
-    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><a class="back"
-        href="index.html#cases">← VOLTAR AOS CASES</a><span>© FELIPE LUCAS RUEDIGER LIMA</span></div>
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>© <span id="year"></span> FELIPE LUCAS RUEDIGER LIMA</span>
+      <span>FEITO COM CURIOSIDADE E CAFÉ <span class="accent">✳</span></span>
+    </div>
   </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="site.js"></script>
 
   <script>
-      (() => {
-        const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const th = $('#th'), ti = $('i', th), root = document.documentElement;
-        const ico = () => ti.className = root.dataset.theme === 'light' ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill'; ico();
-        th.onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = t; localStorage.setItem('portfolio-theme', t); ico() };
-        const sp = $('#sp'); addEventListener('scroll', () => sp.style.setProperty('--sp', scrollY / Math.max(1, root.scrollHeight - innerHeight)), { passive: true });
-        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('v'); io.unobserve(e.target) } }), { threshold: .12 }); $$('.rv').forEach(e => io.observe(e));
+    (() => {
+      const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const root = document.documentElement;
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('v'); io.unobserve(e.target) } }), { threshold: .12 }); $$('.rv').forEach(e => io.observe(e));
 
-        const MSG = [
-          { n: 'Ana', c: '#ecb22e', t: '09:12', min: 0, x: 'Pessoal, alguém sabe quem alterou o <code>processo_x</code> por último? Quebrou a aprovação 😬', r: ['👀 3'] },
-          { n: 'Bruno', c: '#36c5f0', t: '10:47', min: 95, x: 'Acho que não fui eu… vou dar uma olhada.' },
-          { n: 'Carla', c: '#2eb67d', t: '12:30', min: 198, x: 'Mexeram nele na quinta, mas não lembro quem 🤔' },
-          { n: 'Diego', c: '#e01e5a', t: '15:58', min: 406, x: 'Pode ter sido eu? Não lembro, desculpa 😅' },
-          { n: 'Ana', c: '#ecb22e', t: '17:40', min: 508, x: 'Ainda sem saber quem foi… 🙃', r: ['😩 2'] }];
-        const list = $('#ml'), ty = $('#ty'), tyn = $('#tyn'), chip = $('#chip'), ptr = $('#ptr'), ans = $('#ans'), gh = $('#gh'), hls = $$('.hl');
-        let run = 0, hold = false;
-        const wt = (ms, k) => new Promise(r => setTimeout(() => r(k === run), ms));
-        const fmt = m => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}min`;
-        const setChip = (c, t) => { chip.className = 'chip ' + c; chip.textContent = t };
-        const scene = i => { $$('.scene').forEach((s, j) => s.classList.toggle('on', j === i)); $$('.seg button').forEach((b, j) => b.classList.toggle('on', j === i)) };
-        const add = m => list.insertAdjacentHTML('beforeend', `<div class="m"><div class="av" style="background:${m.c}">${m.n[0]}</div><div><b>${m.n}</b><time>${m.t}</time><p>${m.x}</p>${m.r ? `<div class="rx">${m.r.map(r => `<span>${r}</span>`).join('')}</div>` : ''}</div></div>`);
-        const count = (a, b, k) => new Promise(r => { const t0 = performance.now(); (function f(t) { if (k !== run) return r(); const x = Math.min(1, (t - t0) / 900); setChip('bad', '⏱ ' + fmt(Math.round(a + (b - a) * x)) + ' sem resposta'); x < 1 ? requestAnimationFrame(f) : r() })(t0) });
-        async function sSlack(k) {
-          scene(0); list.innerHTML = ''; ty.classList.remove('on'); let prev = 0;
-          for (const [i, m] of MSG.entries()) {
-            if (i) { tyn.textContent = m.n; ty.classList.add('on'); if (!await wt(1200, k)) return; ty.classList.remove('on') }
-            add(m); i ? await count(prev, m.min, k) : setChip('bad', '⏱ pergunta enviada'); prev = m.min;
-            if (!await wt(i ? 900 : 1500, k)) return
-          }
-          return true
+      const MSG = [
+        { n: 'Ana', c: '#ecb22e', t: '09:12', min: 0, x: 'Pessoal, alguém sabe quem alterou o <code>processo_x</code> por último? Quebrou a aprovação 😬', r: ['👀 3'] },
+        { n: 'Bruno', c: '#36c5f0', t: '10:47', min: 95, x: 'Acho que não fui eu… vou dar uma olhada.' },
+        { n: 'Carla', c: '#2eb67d', t: '12:30', min: 198, x: 'Mexeram nele na quinta, mas não lembro quem 🤔' },
+        { n: 'Diego', c: '#e01e5a', t: '15:58', min: 406, x: 'Pode ter sido eu? Não lembro, desculpa 😅' },
+        { n: 'Ana', c: '#ecb22e', t: '17:40', min: 508, x: 'Ainda sem saber quem foi… 🙃', r: ['😩 2'] }];
+      const list = $('#ml'), ty = $('#ty'), tyn = $('#tyn'), chip = $('#chip'), ptr = $('#ptr'), ans = $('#ans'), gh = $('#gh'), hls = $$('.hl');
+      let run = 0, hold = false;
+      const wt = (ms, k) => new Promise(r => setTimeout(() => r(k === run), ms));
+      const fmt = m => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}min`;
+      const setChip = (c, t) => { chip.className = 'schip ' + c; chip.textContent = t };
+      const scene = i => { $$('.scene').forEach((s, j) => s.classList.toggle('on', j === i)); $$('#stage .seg button').forEach((b, j) => b.classList.toggle('on', j === i)) };
+      const add = m => list.insertAdjacentHTML('beforeend', `<div class="m"><div class="av" style="background:${m.c}">${m.n[0]}</div><div><b>${m.n}</b><time>${m.t}</time><p>${m.x}</p>${m.r ? `<div class="rx">${m.r.map(r => `<span>${r}</span>`).join('')}</div>` : ''}</div></div>`);
+      const count = (a, b, k) => new Promise(r => { const t0 = performance.now(); (function f(t) { if (k !== run) return r(); const x = Math.min(1, (t - t0) / 900); setChip('bad', '⏱ ' + fmt(Math.round(a + (b - a) * x)) + ' sem resposta'); x < 1 ? requestAnimationFrame(f) : r() })(t0) });
+      async function sSlack(k) {
+        scene(0); list.innerHTML = ''; ty.classList.remove('on'); let prev = 0;
+        for (const [i, m] of MSG.entries()) {
+          if (i) { tyn.textContent = m.n; ty.classList.add('on'); if (!await wt(1200, k)) return; ty.classList.remove('on') }
+          add(m); i ? await count(prev, m.min, k) : setChip('bad', '⏱ pergunta enviada'); prev = m.min;
+          if (!await wt(i ? 900 : 1500, k)) return
         }
-        const mv = el => { const a = gh.getBoundingClientRect(), b = el.getBoundingClientRect(); ptr.style.transform = `translate(${b.left - a.left + b.width * .6}px,${b.top - a.top + b.height * .6}px)` };
-        async function sGh(k) {
-          scene(1); hls.forEach(h => h.classList.remove('on')); ans.classList.remove('on'); ptr.classList.remove('on'); setChip('', '⌕ consultando o histórico…');
-          ptr.style.transition = 'none'; ptr.style.transform = `translate(${gh.clientWidth - 90}px,${gh.clientHeight - 70}px)`; ptr.offsetWidth; ptr.style.transition = '';
-          if (!await wt(900, k)) return; ptr.classList.add('on');
-          for (const el of [$('.hl.a'), $('.hl.d'), $('.hl.p')]) { mv(el); if (!await wt(850, k)) return; el.classList.add('on'); if (!await wt(600, k)) return }
-          ans.classList.add('on'); setChip('ok', '✓ resposta em segundos'); ptr.classList.remove('on'); return true
-        }
-        async function loop() { const k = ++run; if (!await sSlack(k)) return; if (!await wt(1100, k)) return; if (!await sGh(k)) return; if (!await wt(4500, k)) return; if (!hold) loop() }
-        const final = i => { scene(i); i ? (hls.forEach(h => h.classList.add('on')), ans.classList.add('on'), setChip('ok', '✓ resposta em segundos')) : setChip('bad', '⏱ ' + fmt(508) + ' sem resposta') };
-        if (reduce) { MSG.forEach(add); final(0) }
-        $$('.seg button').forEach((b, i) => b.onclick = () => { hold = true; const k = ++run; if (reduce) return final(i); i ? sGh(k) : sSlack(k) });
-        $('#replay').onclick = () => { hold = false; reduce ? final(0) : loop() };
-        if (!reduce) new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!hold) loop() } else run++ }, { threshold: .35 }).observe($('#stage'));
-      })();
+        return true
+      }
+      const mv = el => { const a = gh.getBoundingClientRect(), b = el.getBoundingClientRect(); ptr.style.transform = `translate(${b.left - a.left + b.width * .6}px,${b.top - a.top + b.height * .6}px)` };
+      async function sGh(k) {
+        scene(1); hls.forEach(h => h.classList.remove('on')); ans.classList.remove('on'); ptr.classList.remove('on'); setChip('', '⌕ consultando o histórico…');
+        ptr.style.transition = 'none'; ptr.style.transform = `translate(${gh.clientWidth - 90}px,${gh.clientHeight - 70}px)`; ptr.offsetWidth; ptr.style.transition = '';
+        if (!await wt(900, k)) return; ptr.classList.add('on');
+        for (const el of [$('.hl.a'), $('.hl.d'), $('.hl.p')]) { mv(el); if (!await wt(850, k)) return; el.classList.add('on'); if (!await wt(600, k)) return }
+        ans.classList.add('on'); setChip('ok', '✓ resposta em segundos'); ptr.classList.remove('on'); return true
+      }
+      async function loop() { const k = ++run; if (!await sSlack(k)) return; if (!await wt(1100, k)) return; if (!await sGh(k)) return; if (!await wt(4500, k)) return; if (!hold) loop() }
+      const final = i => { scene(i); i ? (hls.forEach(h => h.classList.add('on')), ans.classList.add('on'), setChip('ok', '✓ resposta em segundos')) : setChip('bad', '⏱ ' + fmt(508) + ' sem resposta') };
+      if (reduce) { MSG.forEach(add); final(0) }
+      $$('#stage .seg button').forEach((b, i) => b.onclick = () => { hold = true; const k = ++run; if (reduce) return final(i); i ? sGh(k) : sSlack(k) });
+      $('#replay').onclick = () => { hold = false; reduce ? final(0) : loop() };
+      if (!reduce) new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!hold) loop() } else run++ }, { threshold: .35 }).observe($('#stage'));
+    })();
   </script>
 
   <script>
