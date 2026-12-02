@@ -374,9 +374,10 @@
       border-color: color-mix(in srgb, var(--a) 55%, transparent)
     }
 
+    /* --gh-h vem do JS: altura real da cena do GitHub, para o resultado final nunca ficar cortado */
     .scene {
       display: none;
-      height: 470px;
+      height: max(470px, var(--gh-h, 0px));
       position: relative
     }
 
@@ -852,7 +853,7 @@
       }
 
       .scene {
-        height: 540px
+        height: max(540px, var(--gh-h, 0px))
       }
 
       .cols {
@@ -1033,21 +1034,38 @@
       padding-top: 6px
     }
 
-    .ab i,
-    .ab img {
+    .ab i {
       width: 48px;
       height: 44px;
       display: grid;
       place-items: center;
       font-size: 21px;
       color: var(--v-mut);
-      object-fit: contain;
       padding: 11px
     }
 
     .ab i.on {
       color: var(--v-fg);
       box-shadow: inset 2px 0 var(--v-fg)
+    }
+
+    /* Ícone do Fluig Tracker em cinza, como o VS Code desenha ícones de extensões na barra lateral.
+       A máscara fica embutida para funcionar também abrindo o arquivo direto no navegador. */
+    .ab .ab-ft {
+      width: 48px;
+      height: 44px;
+      display: grid;
+      place-items: center
+    }
+
+    .ab .ab-ft::before {
+      --ft: url("data:image/png;base64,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");
+      content: "";
+      width: 22px;
+      height: 22px;
+      background: var(--v-mut);
+      -webkit-mask: var(--ft) center / contain no-repeat;
+      mask: var(--ft) center / contain no-repeat
     }
 
     .ex {
@@ -1895,8 +1913,8 @@
                   class="bi bi-x-lg"></i></div>
               <div class="bd">
                 <div class="ab"><i class="bi bi-files on"></i><i class="bi bi-search"></i><i class="bi bi-git"></i><i
-                    class="bi bi-bug"></i><i class="bi bi-grid-1x2"></i><img src="assets/FluigTrackerIcon.png"
-                    alt="Fluig Tracker" onerror="this.outerHTML='<i class=&quot;bi bi-diagram-3&quot;></i>'"></div>
+                    class="bi bi-bug"></i><i class="bi bi-grid-1x2"></i><span class="ab-ft" role="img"
+                    aria-label="Fluig Tracker"></span></div>
                 <div class="ex">
                   <h5>EXPLORER</h5>
                   <div id="tree"></div>
@@ -2094,6 +2112,20 @@
         { n: 'Ana', c: '#ecb22e', t: '17:40', min: 508, x: 'Ainda sem saber quem foi… 🙃', r: ['😩 2'] }];
       const list = $('#ml'), ty = $('#ty'), tyn = $('#tyn'), chip = $('#chip'), ptr = $('#ptr'), ans = $('#ans'), gh = $('#gh'), hls = $$('.hl');
       let run = 0, hold = false;
+
+      // As duas cenas dividem a mesma altura: mede a do GitHub (que muda com a largura e o idioma)
+      // para o resultado final (Quem / Quando / O quê) caber inteiro, sem a página pular entre as cenas.
+      const stg = $('#stage'), ghs = $('#ghs');
+      const fit = () => {
+        const off = !ghs.classList.contains('on');
+        if (off) ghs.style.cssText = `display:block;position:absolute;visibility:hidden;height:auto;width:${stg.clientWidth}px`;
+        stg.style.setProperty('--gh-h', Math.ceil(gh.offsetHeight) + 'px');
+        if (off) ghs.style.cssText = '';
+      };
+      let fq = 0;
+      const refit = () => { cancelAnimationFrame(fq); fq = requestAnimationFrame(fit) };
+      fit(); addEventListener('resize', refit); addEventListener('langchange', refit);
+      if (document.fonts) document.fonts.ready.then(refit);
       const wt = (ms, k) => new Promise(r => setTimeout(() => r(k === run), ms));
       const fmt = m => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}min`;
       const setChip = (c, t) => { chip.className = 'schip ' + c; chip.textContent = t };
