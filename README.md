@@ -56,7 +56,7 @@ São duas páginas com a mesma navbar. A home apresenta quem eu sou em sete seç
 
 ## 🎬 Demonstração
 
-<!-- VÍDEO: edite este arquivo no GitHub e arraste demo-readme-portfolio-github.mp4 para cá, no lugar deste comentário. O GitHub troca pelo link https://github.com/user-attachments/assets/... e mostra o player. -->
+https://github.com/user-attachments/assets/demo-readme-portfolio-github.mp4
 
 <p align="center"><sub>Tour de 1 min 51 s: o README do meu perfil nos dois temas, as sete seções da home alternando tema e idioma, e a aba Cases com as animações do Fluig Tracker.</sub></p>
 
