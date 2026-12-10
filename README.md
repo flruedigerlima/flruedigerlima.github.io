@@ -54,7 +54,7 @@ São duas páginas com a mesma navbar. A home apresenta quem eu sou em sete seç
 
 ## 🎬 Demonstração
 
-https://github.com/user-attachments/assets/7d5b5373-8a69-435a-a4e6-53450ff53fcd
+https://github.com/user-attachments/assets/34986c45-86c1-4944-9593-02ba3461119d
 
 <p align="center"><sub>Tour de 1 min 51 s: o README do meu perfil nos dois temas, as sete seções da home alternando tema e idioma, e a aba Cases com as animações do Fluig Tracker.</sub></p>
 
