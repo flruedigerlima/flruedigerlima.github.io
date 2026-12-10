@@ -2,9 +2,7 @@
 
 <div align="center">
 
-<!-- BANNER: quando o banner estiver pronto, salve a imagem em assets/ e troque este comentário pela linha abaixo (ajuste o nome do arquivo):
-<img src="assets/PortfolioBanner.webp" alt="Banner do portfólio de Felipe Lucas Ruediger Lima" />
--->
+<img src="assets/PortfolioFLBanner.webp" alt="Banner do portfólio de Felipe Lucas Ruediger Lima" />
 
 <h1>Portfólio — Felipe Lucas Ruediger Lima</h1>
 
