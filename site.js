@@ -94,8 +94,9 @@
   const af = $('#avatarFlip'), ac = $('#avatarCard');
   if (af && ac) {
     af.addEventListener('click', () => {
-      af.setAttribute('aria-pressed', af.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
       ac.classList.remove('peek');
+      void ac.offsetWidth; // aplica a saída da "espiadinha" antes de virar, para a transição acontecer
+      af.setAttribute('aria-pressed', af.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
     });
     // uma "espiadinha" quando o card aparece, para mostrar que ele vira
     if (!reduce) new IntersectionObserver(([e], o) => {
@@ -162,11 +163,12 @@
     const items = $$('.timeline-item', tl);
     tl.classList.add('tl-on');
     const upd = () => {
-      const r = tl.getBoundingClientRect();
+      // primeiro todas as leituras, depois as escritas: assim o navegador não recalcula o layout no meio do quadro
+      const r = tl.getBoundingClientRect(), tops = items.map(it => it.offsetTop);
       const p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .62 - r.top) / r.height));
-      tl.style.setProperty('--tl', p.toFixed(4));
       const at = p * r.height;
-      items.forEach(it => it.classList.toggle('lit', it.offsetTop + 12 <= at + 1));
+      tl.style.setProperty('--tl', p.toFixed(4));
+      items.forEach((it, i) => it.classList.toggle('lit', tops[i] + 12 <= at + 1));
     };
     let q = false;
     addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; upd(); }); } }, { passive: true });

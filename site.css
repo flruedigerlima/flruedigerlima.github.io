@@ -1,4 +1,14 @@
 /* ===== site.css — estilo compartilhado por index.html e cases.html ===== */
+
+/* Manrope 800 com os contornos unidos, só para o texto vazado (-webkit-text-stroke) */
+@font-face {
+    font-family: "Manrope Contorno";
+    src: url("assets/fonts/manrope-800-contorno.woff2") format("woff2");
+    font-weight: 800;
+    font-style: normal;
+    font-display: swap
+}
+
 :root {
     color-scheme: dark;
     --bg: #10110e;
@@ -401,6 +411,7 @@ code {
 }
 
 .hero h1 .outline {
+    font-family: "Manrope Contorno", Manrope, sans-serif;
     color: transparent;
     -webkit-text-stroke: 1px rgba(244, 242, 233, .65)
 }
@@ -633,7 +644,11 @@ code {
     left: 9px;
     top: 8px;
     width: 1px;
-    height: calc((100% - 16px) * var(--tl, 0));
+    height: calc(100% - 16px);
+    /* cresce com scaleY: só composição, sem recalcular o layout a cada quadro da rolagem */
+    transform: scaleY(var(--tl, 0));
+    transform-origin: top;
+    will-change: transform;
     background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 35%, transparent));
     box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent)
 }
@@ -848,10 +863,13 @@ code {
     display: flex
 }
 
-.modal-backdrop.show {
+.modal-backdrop {
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    background-color: rgba(16, 17, 14, .7);
+    background-color: rgba(16, 17, 14, .7)
+}
+
+.modal-backdrop.show {
     opacity: 1
 }
 
@@ -890,6 +908,10 @@ code {
 .education-line small {
     color: var(--accent);
     font: .72rem var(--mono)
+}
+
+.education-award small i {
+    margin-right: 4px
 }
 
 .education-line h3 {

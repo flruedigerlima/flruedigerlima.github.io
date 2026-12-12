@@ -223,17 +223,28 @@
       background: var(--ln)
     }
 
+    /* barra e ponto andam só com transform: o navegador apenas recompõe a camada, sem recalcular o layout */
     #cases .fl-fill {
       position: absolute;
-      inset: 0 auto 0 0;
-      width: calc(var(--p, 0)*100%);
+      inset: 0;
+      transform: scaleX(var(--p, 0));
+      transform-origin: left;
+      will-change: transform;
       background: var(--ac)
+    }
+
+    /* trilho do ponto: tem o tamanho da linha, então translateX(100%) leva o ponto até o fim */
+    #cases .fl-run {
+      position: absolute;
+      inset: 0;
+      transform: translateX(calc(var(--p, 0)*100%));
+      will-change: transform
     }
 
     #cases .fl-dot {
       position: absolute;
       top: 50%;
-      left: calc(var(--p, 0)*100%);
+      left: 0;
       width: 12px;
       height: 12px;
       margin: -6px 0 0 -6px;
@@ -585,13 +596,16 @@
       }
 
       #cases .fl-fill {
-        inset: 0 0 auto 0;
-        width: auto;
-        height: calc(var(--p, 0)*100%)
+        transform: scaleY(var(--p, 0));
+        transform-origin: top
+      }
+
+      #cases .fl-run {
+        transform: translateY(calc(var(--p, 0)*100%))
       }
 
       #cases .fl-dot {
-        top: calc(var(--p, 0)*100%);
+        top: 0;
         left: 50%
       }
 
@@ -947,7 +961,7 @@
                 <div class="stack-tile"><img src="assets/ChatLogo.png" alt="" class="custom-icon-img"
                     loading="lazy"><span class="stack-label">GPT Image 2.6</span></div>
                 <div class="stack-tile"><img src="assets/NanoBanana2Logo.png" alt="" class="custom-icon-img"
-                    loading="lazy"><span class="stack-label">Nano Banana 2</span></div>
+                    loading="lazy"><span class="stack-label">Nano Banana 3.0</span></div>
               </div>
             </div>
           </div>
@@ -976,11 +990,21 @@
                   class="chip">Debugging</span><span class="chip">Integração de dados</span>
               </article>
               <article class="timeline-item reveal">
+                <div class="project-meta">2026 · IFSP, campus Bauru</div>
+                <h3 class="h4 fw-bold mt-2">Monitor de Ciências da Natureza</h3>
+                <p class="text-muted-custom mb-3">Criação de fichas de avaliação no formato de apostila, com design
+                  limpo e níveis de dificuldade identificados por cor. Atendimento individual aos estudantes, apoio à
+                  turma e na aplicação e fiscalização de provas.</p>
+                <span class="chip">Didática</span><span class="chip">Material didático</span><span
+                  class="chip">Comunicação</span>
+              </article>
+              <article class="timeline-item reveal">
                 <div class="project-meta">2023 — 2025 · Brassinatura</div>
                 <h3 class="h4 fw-bold mt-2">Fundador &amp; Desenvolvedor de Produto</h3>
                 <p class="text-muted-custom mb-3">Concepção de um hub vocacional gratuito, da proposta de valor à
                   identidade visual e ao desenvolvimento web. Planejamento de funcionalidades, conteúdo, experiência do
-                  usuário e integração com Google Calendar para organização de eventos.</p>
+                  usuário e integração com Google Calendar para organização de eventos. Com o projeto, top 2% na Copa
+                  Colegial de Empreendedorismo Jovem (2025) e top 16% no Design for a Better World (2024).</p>
                 <span class="chip">JavaScript</span><span class="chip">UX / UI</span><span class="chip">Produto
                   digital</span><span class="chip">Empreendedorismo</span>
               </article>
@@ -1011,12 +1035,23 @@
               <p>Formação técnica com fundamentos de programação, sistemas, banco de dados e desenvolvimento de
                 soluções.</p>
             </div>
-            <div class="education-line reveal delay-1"><small>FORMAÇÃO COMPLEMENTAR</small>
+            <div class="education-line education-award reveal delay-1"><small><i class="bi bi-trophy"
+                  aria-hidden="true"></i> RECONHECIMENTO · IFSP · CAMPUS BAURU</small>
+              <h3>Troféu de Desempenho IFSP</h3>
+              <p>Único a receber o troféu, que reconhece a excelência no envolvimento acadêmico, dentro e fora do
+                campus, com projetos, estudos e liderança ativa.</p>
+            </div>
+            <div class="education-line reveal delay-2"><small>FORMAÇÃO COMPLEMENTAR</small>
               <h3>Desenvolvimento TOTVS Fluig</h3>
               <p>Treinamento de 70 horas em desenvolvimento na plataforma Fluig, em parceria com a SMS.Tech e a
                 Concilig.</p>
             </div>
-            <div class="education-line reveal delay-2"><small>DESENVOLVIMENTO PESSOAL</small>
+            <div class="education-line reveal delay-3"><small>DESIGN · EBAC, CUBOS ACADEMY E SENAI</small>
+              <h3>Design gráfico e de produto</h3>
+              <p>Design Gráfico na EBAC (2023–2025), Product Design na Cubos Academy (2024) e Adobe InDesign no Senai
+                (2023).</p>
+            </div>
+            <div class="education-line reveal delay-3"><small>DESENVOLVIMENTO PESSOAL</small>
               <h3>Dale Carnegie</h3>
               <p>Estudos voltados à comunicação, relacionamento interpessoal e colaboração.</p>
             </div>
@@ -1071,7 +1106,7 @@
             <div class="fl-stage">
               <div class="fl-track" aria-hidden="true">
                 <div class="fl-fill"></div>
-                <div class="fl-dot"></div>
+                <div class="fl-run"><div class="fl-dot"></div></div>
               </div>
               <button type="button" class="fl-n" data-i="0"><span class="fl-c"><img src="assets/FluigLogo.png" alt=""
                     data-fb="bi bi-droplet-half"></span><span
@@ -1384,6 +1419,9 @@
           <div class="contact-actions">
             <a class="btn-accent magnetic" href="mailto:flruedigerlima@gmail.com">Entre em contato <i
                 class="bi bi-arrow-up-right"></i></a>
+            <a class="btn-ghost" href="assets/Curriculo_Felipe_Lucas_Ruediger_Lima.pdf"
+              download="Curriculo_Felipe_Lucas_Ruediger_Lima.pdf" type="application/pdf"><i
+                class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i> Baixar CV</a>
             <a class="btn-ghost" href="https://www.linkedin.com/in/felipe-lucas-ruediger-lima/" target="_blank"
               rel="noopener"><i class="bi bi-linkedin"></i> LinkedIn</a>
             <a class="btn-ghost" href="https://github.com/flruedigerlima" target="_blank" rel="noopener"><i

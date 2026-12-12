@@ -222,7 +222,7 @@
     "Atuação na manutenção e investigação de aplicações corporativas, análise de regras de negócio, debugging e evolução de fluxos de dados. Contato com C#/.NET, SQL Server, processamento de arquivos, logs e organização em camadas como Repository, Service e DTO.": "Working on the maintenance and investigation of corporate applications, business rule analysis, debugging and the evolution of data flows. Hands-on with C#/.NET, SQL Server, file processing, logs and layered organization such as Repository, Service and DTO.",
     "Integração de dados": "Data integration",
     "Fundador & Desenvolvedor de Produto": "Founder & Product Developer",
-    "Concepção de um hub vocacional gratuito, da proposta de valor à identidade visual e ao desenvolvimento web. Planejamento de funcionalidades, conteúdo, experiência do usuário e integração com Google Calendar para organização de eventos.": "Conception of a free career-discovery hub, from the value proposition to visual identity and web development. Planning of features, content, user experience and Google Calendar integration for event organization.",
+    "Concepção de um hub vocacional gratuito, da proposta de valor à identidade visual e ao desenvolvimento web. Planejamento de funcionalidades, conteúdo, experiência do usuário e integração com Google Calendar para organização de eventos. Com o projeto, top 2% na Copa Colegial de Empreendedorismo Jovem (2025) e top 16% no Design for a Better World (2024).": "Conception of a free career-discovery hub, from the value proposition to visual identity and web development. Planning of features, content, user experience and Google Calendar integration for event organization. With the project, top 2% in the Copa Colegial de Empreendedorismo Jovem (2025) and top 16% in Design for a Better World (2024).",
     "Empreendedorismo": "Entrepreneurship",
     "Desenvolvedor de Interface — Freelancer": "Interface Developer — Freelancer",
     "Redesign de manuais técnicos e documentações corporativas, com foco em hierarquia visual, clareza da informação e organização estrutural de conteúdos.": "Redesign of technical manuals and corporate documentation, focused on visual hierarchy, information clarity and structural organization of content.",
@@ -354,7 +354,19 @@
     "Estou aberto a oportunidades em desenvolvimento de software. Se você tem uma vaga, um projeto ou quer trocar uma ideia, me chame por e-mail ou pelo LinkedIn.": "I'm open to opportunities in software development. If you have a job opening, a project or just want to exchange ideas, reach me by email or on LinkedIn.",
     "Copiar e-mail": "Copy email",
     "E-mail copiado": "Email copied",
-    "Ver repositórios no GitHub": "See repositories on GitHub"
+    "Ver repositórios no GitHub": "See repositories on GitHub",
+    "Baixar CV": "Download CV (PT)",
+    "2026 · IFSP, campus Bauru": "2026 · IFSP, Bauru campus",
+    "Monitor de Ciências da Natureza": "Natural Sciences Teaching Assistant",
+    "Criação de fichas de avaliação no formato de apostila, com design limpo e níveis de dificuldade identificados por cor. Atendimento individual aos estudantes, apoio à turma e na aplicação e fiscalização de provas.": "Created assessment worksheets in a workbook format, with a clean design and color-coded difficulty levels. One-on-one support for students, plus help with the class and with administering and proctoring exams.",
+    "Didática": "Teaching",
+    "Material didático": "Learning materials",
+    "RECONHECIMENTO · IFSP · CAMPUS BAURU": "RECOGNITION · IFSP · BAURU CAMPUS",
+    "Troféu de Desempenho IFSP": "IFSP Performance Trophy",
+    "Único a receber o troféu, que reconhece a excelência no envolvimento acadêmico, dentro e fora do campus, com projetos, estudos e liderança ativa.": "The only one to receive the trophy, which recognizes excellence in academic involvement, on and off campus, through projects, studies and active leadership.",
+    "DESIGN · EBAC, CUBOS ACADEMY E SENAI": "DESIGN · EBAC, CUBOS ACADEMY AND SENAI",
+    "Design gráfico e de produto": "Graphic and product design",
+    "Design Gráfico na EBAC (2023–2025), Product Design na Cubos Academy (2024) e Adobe InDesign no Senai (2023).": "Graphic Design at EBAC (2023–2025), Product Design at Cubos Academy (2024) and Adobe InDesign at Senai (2023)."
   };
   const RULES = [
     [/^PASSO (\d+) DE (\d+)$/, 'STEP $1 OF $2'],
