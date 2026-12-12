@@ -1129,13 +1129,15 @@ footer {
 .hero-title .ln {
     display: block;
     overflow: hidden;
-    padding: .02em .08em .14em 0;
-    margin-bottom: -.12em
+    /* .24em embaixo para caber a perna do "g" e do "p"; a margem negativa devolve o espaço, então o layout não muda */
+    padding: .02em .08em .24em 0;
+    margin-bottom: -.22em
 }
 
 .hero-title .ln>span {
     display: inline-block;
-    transform: translateY(112%);
+    /* começa 125% abaixo para continuar escondido atrás da máscara, que agora desce mais */
+    transform: translateY(125%);
     animation: lineUp 1s cubic-bezier(.2, .8, .2, 1) forwards;
     animation-delay: calc(.12s + var(--i, 0) * .14s)
 }
